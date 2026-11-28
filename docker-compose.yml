@@ -1,0 +1,25 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      - OFFLINE=1
+      - DEMO_MODE=auto
+      - SLM_ENABLED=0
+      - DATA_DIR=/data_store
+      - MODELS_DIR=/models
+    volumes:
+      - ./models:/models:ro
+      - data_store:/data_store
+      - ./shared:/app/shared:ro
+    ports:
+      - "8000:8000"
+  streamlit:
+    build: ./streamlit_app
+    environment:
+      - API_BASE=http://backend:8000/api/v1
+    depends_on:
+      - backend
+    ports:
+      - "8501:8501"
+volumes:
+  data_store:

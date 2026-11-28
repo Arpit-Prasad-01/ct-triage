@@ -1,0 +1,31 @@
+# Urgency policy - PLACEHOLDER DEFAULTS, NOT CLINICALLY VALIDATED.
+# A clinician / mentor must review before any real use. Thresholds are configurable.
+# Evaluated top to bottom; first match wins.
+probability_threshold: 0.5        # a finding is "positive" at or above this probability
+hemorrhage_volume_cm3_large: 30   # placeholder; large-volume cutoff, to be reviewed
+rules:
+  - level: CRITICAL
+    when_any:
+      - "ct_ich_any and (ct_midline_shift or ct_mass_effect)"
+      - "ct_ich_any and hemorrhage_volume_cm3 >= hemorrhage_volume_cm3_large"
+  - level: URGENT
+    when_any:
+      - "ct_ich_any"
+      - "ct_infarct"
+      - "ct_fracture"
+      - "ct_hydrocephalus"
+  - level: REVIEW
+    when_any:
+      - "ct_tumor"
+      - "ct_phe"
+      - "mri_tumor and not no_tumor"
+      - "mri_ms_lesion"
+      - "mri_dementia_stage and not non_demented"
+  - level: NORMAL
+    when_any:
+      - "no_positive_findings"
+labels:
+  CRITICAL: {en: "CRITICAL - immediate specialist review", hi: "गंभीर - तुरंत विशेषज्ञ से सलाह लें"}
+  URGENT:   {en: "URGENT - prioritise for review",       hi: "ज़रूरी - प्राथमिकता से देखें"}
+  REVIEW:   {en: "REVIEW - radiologist review advised", hi: "समीक्षा - रेडियोलॉजिस्ट से जँचवाएँ"}
+  NORMAL:   {en: "No positive finding detected (not a clearance)", hi: "कोई सकारात्मक निष्कर्ष नहीं (यह क्लीयरेंस नहीं है)"}

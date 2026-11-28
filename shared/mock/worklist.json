@@ -1,0 +1,101 @@
+{
+  "demo": true,
+  "cases": [
+    {
+      "case_id": "c_demo_subdural_latest",
+      "fixture": "ct_subdural",
+      "patient_ref": "P-001",
+      "modality": "CT",
+      "urgency": {
+        "level": "CRITICAL",
+        "label_en": "CRITICAL - immediate specialist review",
+        "label_hi": "गंभीर - तुरंत विशेषज्ञ से सलाह लें"
+      },
+      "headline": "Intracranial hemorrhage (any), Subdural hemorrhage, Intraparenchymal hemorrhage",
+      "estimated_volume_cm3": 18.5,
+      "num_slices": 30,
+      "created_at": "2026-11-28T09:12:00+05:30",
+      "demo_mode": true
+    },
+    {
+      "case_id": "c_demo_subdural_prior1",
+      "fixture": "ct_subdural_prior1",
+      "patient_ref": "P-001",
+      "modality": "CT",
+      "urgency": {
+        "level": "URGENT",
+        "label_en": "URGENT - prioritise for review",
+        "label_hi": "ज़रूरी - प्राथमिकता से देखें"
+      },
+      "headline": "Intracranial hemorrhage (any), Subdural hemorrhage, Intraparenchymal hemorrhage",
+      "estimated_volume_cm3": 12.3,
+      "num_slices": 30,
+      "created_at": "2026-11-26T10:05:00+05:30",
+      "demo_mode": true
+    },
+    {
+      "case_id": "c_demo_subdural_prior2",
+      "fixture": "ct_subdural_prior2",
+      "patient_ref": "P-001",
+      "modality": "CT",
+      "urgency": {
+        "level": "URGENT",
+        "label_en": "URGENT - prioritise for review",
+        "label_hi": "ज़रूरी - प्राथमिकता से देखें"
+      },
+      "headline": "Intracranial hemorrhage (any), Subdural hemorrhage, Intraparenchymal hemorrhage",
+      "estimated_volume_cm3": 15.8,
+      "num_slices": 30,
+      "created_at": "2026-11-27T10:20:00+05:30",
+      "demo_mode": true
+    },
+    {
+      "case_id": "c_demo_normal",
+      "fixture": "ct_normal",
+      "patient_ref": "P-003",
+      "modality": "CT",
+      "urgency": {
+        "level": "NORMAL",
+        "label_en": "No positive finding detected (not a clearance)",
+        "label_hi": "कोई सकारात्मक निष्कर्ष नहीं (यह क्लीयरेंस नहीं है)"
+      },
+      "headline": "No positive finding",
+      "estimated_volume_cm3": 0.0,
+      "num_slices": 28,
+      "created_at": "2026-11-28T08:40:00+05:30",
+      "demo_mode": true
+    },
+    {
+      "case_id": "c_demo_multi",
+      "fixture": "ct_multi",
+      "patient_ref": "P-002",
+      "modality": "CT",
+      "urgency": {
+        "level": "URGENT",
+        "label_en": "URGENT - prioritise for review",
+        "label_hi": "ज़रूरी - प्राथमिकता से देखें"
+      },
+      "headline": "Intracranial hemorrhage (any), Subarachnoid hemorrhage, Intraventricular hemorrhage",
+      "estimated_volume_cm3": 9.4,
+      "num_slices": 32,
+      "created_at": "2026-11-28T09:45:00+05:30",
+      "demo_mode": true
+    },
+    {
+      "case_id": "c_demo_mri_tumor",
+      "fixture": "mri_tumor",
+      "patient_ref": "P-004",
+      "modality": "MRI",
+      "urgency": {
+        "level": "REVIEW",
+        "label_en": "REVIEW - radiologist review advised",
+        "label_hi": "समीक्षा - रेडियोलॉजिस्ट से जँचवाएँ"
+      },
+      "headline": "Brain tumor (MRI)",
+      "estimated_volume_cm3": null,
+      "num_slices": 1,
+      "created_at": "2026-11-28T10:05:00+05:30",
+      "demo_mode": true
+    }
+  ]
+}

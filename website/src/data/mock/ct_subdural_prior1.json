@@ -1,0 +1,327 @@
+{
+  "case_id": "c_demo_subdural_prior1",
+  "modality": "CT",
+  "series": {
+    "num_slices": 30,
+    "spacing_mm": [
+      5.0,
+      0.45,
+      0.45
+    ],
+    "source": "demo"
+  },
+  "findings": [
+    {
+      "id": "ct_ich_any",
+      "name_en": "Intracranial hemorrhage (any)",
+      "name_hi": "मस्तिष्क में रक्तस्राव",
+      "modality": "CT",
+      "compartment": "parenchyma",
+      "probability": 0.95,
+      "positive": true,
+      "status": "validated",
+      "demo": true,
+      "details": {
+        "slice_range": [
+          13,
+          19
+        ],
+        "class": null,
+        "extra": {}
+      },
+      "has_overlay": true
+    },
+    {
+      "id": "ct_ich_epidural",
+      "name_en": "Epidural hemorrhage",
+      "name_hi": "एपिड्यूरल हेमाटोमा",
+      "modality": "CT",
+      "compartment": "extra_axial",
+      "probability": 0.03,
+      "positive": false,
+      "status": "validated",
+      "demo": true,
+      "details": {
+        "slice_range": null,
+        "class": null,
+        "extra": {}
+      },
+      "has_overlay": false
+    },
+    {
+      "id": "ct_ich_subdural",
+      "name_en": "Subdural hemorrhage",
+      "name_hi": "सबड्यूरल हेमाटोमा",
+      "modality": "CT",
+      "compartment": "extra_axial",
+      "probability": 0.88,
+      "positive": true,
+      "status": "validated",
+      "demo": true,
+      "details": {
+        "slice_range": [
+          13,
+          19
+        ],
+        "class": null,
+        "extra": {}
+      },
+      "has_overlay": true
+    },
+    {
+      "id": "ct_ich_subarachnoid",
+      "name_en": "Subarachnoid hemorrhage",
+      "name_hi": "सबअरैक्नॉइड रक्तस्राव",
+      "modality": "CT",
+      "compartment": "extra_axial",
+      "probability": 0.03,
+      "positive": false,
+      "status": "validated",
+      "demo": true,
+      "details": {
+        "slice_range": null,
+        "class": null,
+        "extra": {}
+      },
+      "has_overlay": false
+    },
+    {
+      "id": "ct_ich_intraparenchymal",
+      "name_en": "Intraparenchymal hemorrhage",
+      "name_hi": "इंट्रापैरेन्काइमल रक्तस्राव",
+      "modality": "CT",
+      "compartment": "parenchyma",
+      "probability": 0.61,
+      "positive": true,
+      "status": "validated",
+      "demo": true,
+      "details": {
+        "slice_range": [
+          13,
+          19
+        ],
+        "class": null,
+        "extra": {}
+      },
+      "has_overlay": true
+    },
+    {
+      "id": "ct_ich_intraventricular",
+      "name_en": "Intraventricular hemorrhage",
+      "name_hi": "इंट्रावेंट्रिकुलर रक्तस्राव",
+      "modality": "CT",
+      "compartment": "ventricles",
+      "probability": 0.03,
+      "positive": false,
+      "status": "validated",
+      "demo": true,
+      "details": {
+        "slice_range": null,
+        "class": null,
+        "extra": {}
+      },
+      "has_overlay": false
+    },
+    {
+      "id": "ct_ich_seg",
+      "name_en": "Hemorrhage segmentation + volume",
+      "name_hi": "रक्तस्राव का मास्क और आयतन",
+      "modality": "CT",
+      "compartment": "parenchyma",
+      "probability": 0.9,
+      "positive": true,
+      "status": "screening",
+      "demo": true,
+      "details": {
+        "slice_range": [
+          13,
+          19
+        ],
+        "class": null,
+        "extra": {
+          "volume_cm3": 12.3
+        }
+      },
+      "has_overlay": true
+    },
+    {
+      "id": "ct_midline_shift",
+      "name_en": "Midline shift",
+      "name_hi": "मिडलाइन शिफ्ट (दिमाग का खिसकना)",
+      "modality": "CT",
+      "compartment": "midline",
+      "probability": 0.21,
+      "positive": false,
+      "status": "screening",
+      "demo": true,
+      "details": {
+        "slice_range": null,
+        "class": null,
+        "extra": {}
+      },
+      "has_overlay": false
+    },
+    {
+      "id": "ct_mass_effect",
+      "name_en": "Mass effect",
+      "name_hi": "मास इफेक्ट (दबाव)",
+      "modality": "CT",
+      "compartment": "midline",
+      "probability": 0.3,
+      "positive": false,
+      "status": "screening",
+      "demo": true,
+      "details": {
+        "slice_range": null,
+        "class": null,
+        "extra": {}
+      },
+      "has_overlay": false
+    },
+    {
+      "id": "ct_infarct",
+      "name_en": "Ischemic stroke / infarct",
+      "name_hi": "इस्केमिक स्ट्रोक (इन्फार्क्ट)",
+      "modality": "CT",
+      "compartment": "parenchyma",
+      "probability": 0.03,
+      "positive": false,
+      "status": "screening",
+      "demo": true,
+      "details": {
+        "slice_range": null,
+        "class": null,
+        "extra": {}
+      },
+      "has_overlay": false
+    },
+    {
+      "id": "ct_hydrocephalus",
+      "name_en": "Hydrocephalus",
+      "name_hi": "हाइड्रोसेफेलस (दिमाग में पानी)",
+      "modality": "CT",
+      "compartment": "ventricles",
+      "probability": 0.03,
+      "positive": false,
+      "status": "screening",
+      "demo": true,
+      "details": {
+        "slice_range": null,
+        "class": null,
+        "extra": {}
+      },
+      "has_overlay": false
+    },
+    {
+      "id": "ct_fracture",
+      "name_en": "Skull fracture",
+      "name_hi": "खोपड़ी का फ्रैक्चर",
+      "modality": "CT",
+      "compartment": "skull",
+      "probability": 0.03,
+      "positive": false,
+      "status": "screening",
+      "demo": true,
+      "details": {
+        "slice_range": null,
+        "class": null,
+        "extra": {}
+      },
+      "has_overlay": false
+    },
+    {
+      "id": "ct_tumor",
+      "name_en": "Brain tumor (CT)",
+      "name_hi": "ब्रेन ट्यूमर (CT)",
+      "modality": "CT",
+      "compartment": "parenchyma",
+      "probability": 0.03,
+      "positive": false,
+      "status": "screening",
+      "demo": true,
+      "details": {
+        "slice_range": null,
+        "class": null,
+        "extra": {}
+      },
+      "has_overlay": false
+    },
+    {
+      "id": "ct_aspects_estimate",
+      "name_en": "ASPECTS estimate",
+      "name_hi": "ASPECTS अनुमान",
+      "modality": "CT",
+      "compartment": "parenchyma",
+      "probability": null,
+      "positive": false,
+      "status": "experimental",
+      "demo": true,
+      "details": {
+        "slice_range": null,
+        "class": null,
+        "extra": {
+          "score": null,
+          "label": "estimate - not validated"
+        }
+      },
+      "has_overlay": false
+    }
+  ],
+  "metrics": {
+    "hemorrhage_detected": true,
+    "subtypes": [
+      "Subdural",
+      "Intraparenchymal"
+    ],
+    "subtype_probabilities": {
+      "epidural": 0.03,
+      "subdural": 0.88,
+      "subarachnoid": 0.12,
+      "intraparenchymal": 0.61,
+      "intraventricular": 0.05
+    },
+    "estimated_volume_cm3": 12.3,
+    "slice_range": [
+      13,
+      19
+    ],
+    "midline_shift_flag": false,
+    "midline_shift_mm_estimate": 1.8,
+    "aspects_estimate": {
+      "score": null,
+      "label": "estimate - not validated"
+    }
+  },
+  "urgency": {
+    "level": "URGENT",
+    "label_en": "URGENT - prioritise for review",
+    "label_hi": "ज़रूरी - प्राथमिकता से देखें"
+  },
+  "note": {
+    "en": "URGENT. Subdural hemorrhage, estimated volume 12.3 cm3 (slices 13-19). No midline shift flagged. Prioritise for review. AI-generated draft: confirm on the scan.",
+    "hi": "ज़रूरी। सबड्यूरल रक्तस्राव, अनुमानित आयतन 12.3 cm3 (स्लाइस 13-19)। मिडलाइन शिफ्ट का संकेत नहीं। प्राथमिकता से समीक्षा करें। यह AI का मसौदा है; स्कैन पर पुष्टि करें।",
+    "whatsapp": "URGENT head CT (research prototype): subdural bleed ~12.3 cm3, no midline shift flagged. Please review. Not clinically validated.",
+    "generator": "template",
+    "schema_valid": true
+  },
+  "model_versions": {
+    "ct_ich_cls": "demo",
+    "ct_ich_seg": "demo",
+    "ct_midline": "demo",
+    "ct_multidisease": "demo"
+  },
+  "latency_ms": {
+    "preprocess": 41,
+    "inference": 212,
+    "metrics": 18,
+    "note": 9,
+    "total": 280
+  },
+  "demo": true,
+  "demo_mode": true,
+  "disclaimer": {
+    "en": "Research prototype for decision support only. Not a medical device, not clinically validated. The treating physician must confirm all findings; a negative result is not a clearance.",
+    "hi": "यह केवल निर्णय-सहायता के लिए शोध प्रोटोटाइप है। यह मेडिकल डिवाइस नहीं है और नैदानिक रूप से मान्य नहीं है। सभी निष्कर्षों की पुष्टि इलाज करने वाले डॉक्टर को करनी है; नकारात्मक परिणाम का मतलब 'सब ठीक' नहीं है।"
+  },
+  "created_at": "2026-11-26T10:05:00+05:30"
+}

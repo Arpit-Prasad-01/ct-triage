@@ -1,0 +1,106 @@
+{
+  "case_id": "c_demo_mri_tumor",
+  "modality": "MRI",
+  "series": {
+    "num_slices": 1,
+    "spacing_mm": [
+      null,
+      null,
+      null
+    ],
+    "source": "demo"
+  },
+  "findings": [
+    {
+      "id": "mri_tumor",
+      "name_en": "Brain tumor (MRI)",
+      "name_hi": "ब्रेन ट्यूमर (MRI)",
+      "modality": "MRI",
+      "compartment": "extra_axial",
+      "probability": 0.88,
+      "positive": true,
+      "status": "screening",
+      "demo": true,
+      "details": {
+        "slice_range": null,
+        "class": "meningioma",
+        "extra": {
+          "class_probabilities": {
+            "glioma": 0.07,
+            "meningioma": 0.88,
+            "pituitary": 0.03,
+            "no_tumor": 0.02
+          }
+        }
+      },
+      "has_overlay": true
+    },
+    {
+      "id": "mri_dementia_stage",
+      "name_en": "Dementia stage (MRI)",
+      "name_hi": "डिमेंशिया चरण (MRI)",
+      "modality": "MRI",
+      "compartment": "parenchyma",
+      "probability": 0.3,
+      "positive": false,
+      "status": "demo-only",
+      "demo": true,
+      "details": {
+        "slice_range": null,
+        "class": null,
+        "extra": {
+          "class_probabilities": {
+            "non_demented": 0.7,
+            "very_mild": 0.2,
+            "mild": 0.09,
+            "moderate": 0.01
+          }
+        }
+      },
+      "has_overlay": false
+    }
+  ],
+  "metrics": {
+    "hemorrhage_detected": null,
+    "subtypes": [],
+    "subtype_probabilities": {},
+    "estimated_volume_cm3": null,
+    "slice_range": null,
+    "midline_shift_flag": null,
+    "midline_shift_mm_estimate": null,
+    "aspects_estimate": {
+      "score": null,
+      "label": "not applicable to MRI"
+    },
+    "mri_tumor_class": "meningioma"
+  },
+  "urgency": {
+    "level": "REVIEW",
+    "label_en": "REVIEW - radiologist review advised",
+    "label_hi": "समीक्षा - रेडियोलॉजिस्ट से जँचवाएँ"
+  },
+  "note": {
+    "en": "REVIEW. Possible meningioma (extra-axial) on this T1 contrast-enhanced MRI image, model confidence 0.88. This is an assistive, non-emergency result from a screening-level model. Radiologist review advised. AI-generated draft: confirm on the scan.",
+    "hi": "समीक्षा। इस T1 कॉन्ट्रास्ट MRI इमेज में संभावित मेनिन्जियोमा (बाहरी स्थान), मॉडल का भरोसा 0.88। यह स्क्रीनिंग-स्तर के मॉडल का सहायक, गैर-आपातकालीन परिणाम है। रेडियोलॉजिस्ट से जँचवाएँ। यह AI का मसौदा है; स्कैन पर पुष्टि करें।",
+    "whatsapp": "MRI (research prototype): possible meningioma, confidence 0.88, screening-level model. Radiologist review advised. Not clinically validated.",
+    "generator": "template",
+    "schema_valid": true
+  },
+  "model_versions": {
+    "mri_tumor": "demo"
+  },
+  "latency_ms": {
+    "preprocess": 41,
+    "inference": 212,
+    "metrics": 18,
+    "note": 9,
+    "total": 280
+  },
+  "demo": true,
+  "demo_mode": true,
+  "disclaimer": {
+    "en": "Research prototype for decision support only. Not a medical device, not clinically validated. The treating physician must confirm all findings; a negative result is not a clearance.",
+    "hi": "यह केवल निर्णय-सहायता के लिए शोध प्रोटोटाइप है। यह मेडिकल डिवाइस नहीं है और नैदानिक रूप से मान्य नहीं है। सभी निष्कर्षों की पुष्टि इलाज करने वाले डॉक्टर को करनी है; नकारात्मक परिणाम का मतलब 'सब ठीक' नहीं है।"
+  },
+  "created_at": "2026-11-28T10:05:00+05:30"
+}
