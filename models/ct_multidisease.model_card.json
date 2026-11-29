@@ -1,0 +1,37 @@
+{
+ "model_group": "ct_multidisease",
+ "version": "0.1",
+ "trained_on": [
+  "neurovision_ct"
+ ],
+ "input": {
+  "size": [
+   224,
+   224
+  ],
+  "channels": 3,
+  "windows": [
+   "replicated_grayscale"
+  ]
+ },
+ "task": "multiclass_softmax",
+ "classes": [
+  "hemorrhage",
+  "ischemic_stroke",
+  "hydrocephalus",
+  "skull_fracture",
+  "normal"
+ ],
+ "metrics": {
+  "internal": null,
+  "external_cq500": null
+ },
+ "int8": false,
+ "latency_ms_per_slice_cpu": null,
+ "date_trained": "2026-11-29",
+ "parity_max_abs_diff": {
+  "logits": 2.473592758178711e-06,
+  "features": 1.1682510375976562e-05
+ },
+ "notes": "Research prototype. Not clinically validated."
+}

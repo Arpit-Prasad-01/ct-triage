@@ -1,0 +1,36 @@
+{
+ "model_group": "mri_tumor",
+ "version": "0.1",
+ "trained_on": [
+  "mendeley_mri_tumor_v5"
+ ],
+ "input": {
+  "size": [
+   224,
+   224
+  ],
+  "channels": 3,
+  "windows": [
+   "percentile_normalised_grayscale_replicated"
+  ]
+ },
+ "task": "multiclass_softmax",
+ "classes": [
+  "glioma",
+  "meningioma",
+  "pituitary",
+  "no_tumor"
+ ],
+ "metrics": {
+  "internal": null,
+  "external_cq500": null
+ },
+ "int8": false,
+ "latency_ms_per_slice_cpu": null,
+ "date_trained": "2026-11-29",
+ "parity_max_abs_diff": {
+  "logits": 1.9073486328125e-06,
+  "features": 1.430511474609375e-05
+ },
+ "notes": "Research prototype. Not clinically validated."
+}

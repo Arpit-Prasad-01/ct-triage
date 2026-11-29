@@ -1,0 +1,40 @@
+{
+ "model_group": "ct_ich_cls",
+ "version": "0.1",
+ "trained_on": [
+  "rsna_ich_2019"
+ ],
+ "input": {
+  "size": [
+   224,
+   224
+  ],
+  "channels": 3,
+  "windows": [
+   "brain",
+   "subdural",
+   "bone"
+  ]
+ },
+ "task": "multilabel_sigmoid",
+ "classes": [
+  "any",
+  "epidural",
+  "intraparenchymal",
+  "intraventricular",
+  "subarachnoid",
+  "subdural"
+ ],
+ "metrics": {
+  "internal": null,
+  "external_cq500": null
+ },
+ "int8": false,
+ "latency_ms_per_slice_cpu": null,
+ "date_trained": "2026-11-29",
+ "parity_max_abs_diff": {
+  "logits": 4.291534423828125e-06,
+  "features": 1.4781951904296875e-05
+ },
+ "notes": "Research prototype. Not clinically validated."
+}
