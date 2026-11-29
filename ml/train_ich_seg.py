@@ -102,8 +102,10 @@ class DoubleConv(nn.Module):
         super().__init__()
         self.block = nn.Sequential(
             nn.Conv2d(in_channels, out_channels, 3, padding=1),
+            nn.GroupNorm(4, out_channels),
             nn.ReLU(inplace=True),
             nn.Conv2d(out_channels, out_channels, 3, padding=1),
+            nn.GroupNorm(4, out_channels),
             nn.ReLU(inplace=True),
         )
 
@@ -139,11 +141,11 @@ def dice_score(logits: torch.Tensor, target: torch.Tensor, threshold: float = 0.
     return float((2 * intersection + eps) / (denominator + eps)) if denominator else 1.0
 
 
-def dice_loss(logits: torch.Tensor, target: torch.Tensor, eps: float = 1e-6) -> torch.Tensor:
+def dice_loss(logits: torch.Tensor, target: torch.Tensor, eps: float = 1.0) -> torch.Tensor:
     probability = torch.sigmoid(logits)
-    intersection = (probability * target).sum(dim=(1, 2, 3))
-    denominator = probability.sum(dim=(1, 2, 3)) + target.sum(dim=(1, 2, 3))
-    return (1 - (2 * intersection + eps) / (denominator + eps)).mean()
+    intersection = (probability * target).sum()
+    denominator = probability.sum() + target.sum()
+    return 1 - (2 * intersection + eps) / (denominator + eps)
 
 
 def combined_loss(logits, target):
@@ -163,12 +165,19 @@ def paths_for_split(data_dir: str | Path, split_name: str) -> list[Path]:
 
 
 def run_validation(model, loader, device, threshold: float = 0.5) -> float:
+    """Mean per-scan Dice. Empty target with empty prediction scores 1.0."""
     model.eval()
-    scores = []
+    counts = {}  # scan path -> [intersection, predicted pixels, target pixels]
     with torch.no_grad():
-        for images, masks, _, _ in loader:
-            logits = model(images.to(device))
-            scores.append(dice_score(logits.cpu(), masks, threshold))
+        for images, masks, paths, _ in loader:
+            prediction = torch.sigmoid(model(images.to(device)).float()).cpu() >= threshold
+            target = masks > 0.5
+            for i, path in enumerate(paths):
+                row = counts.setdefault(path, [0, 0, 0])
+                row[0] += int((prediction[i] & target[i]).sum())
+                row[1] += int(prediction[i].sum())
+                row[2] += int(target[i].sum())
+    scores = [2 * i / (p + t) if p + t else 1.0 for i, p, t in counts.values()]
     return float(np.mean(scores)) if scores else 0.0
 
 
@@ -193,20 +202,24 @@ def train(args):
             images, masks = images.to(device), masks.to(device)
             optimizer.zero_grad(set_to_none=True)
             with torch.autocast(device_type=device.type, enabled=device.type == "cuda"):
-                loss = combined_loss(model(images), masks)
+                logits = model(images)
+            loss = combined_loss(logits.float(), masks)  # loss in float32
+            if not torch.isfinite(loss):
+                raise RuntimeError(f"Loss became {loss.item()} in epoch {epoch + 1}. Training stopped.")
             scaler.scale(loss).backward()
+            scaler.unscale_(optimizer)  # unscale first, then clip
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             scaler.step(optimizer)
             scaler.update()
             losses.append(float(loss.item()))
         val_dice = run_validation(model, val_loader, device, 0.5)
         record = {"epoch": epoch + 1, "train_loss": float(np.mean(losses)), "val_dice_at_0.5": val_dice}
         history.append(record)
-        print(json.dumps(record))
+        print(json.dumps(record), flush=True)
+        (output / "history.json").write_text(json.dumps(history, indent=2), encoding="utf-8")
         if val_dice > best:
             best = val_dice
             torch.save({"model": model.state_dict(), "base_channels": args.base_channels, "epoch": epoch + 1, "val_dice_at_0.5": val_dice}, output / "best.pt")
-    with (output / "history.json").open("w", encoding="utf-8") as handle:
-        json.dump(history, handle, indent=2)
     print(f"saved best.pt; best_val_dice_at_0.5={best:.6f}; device={device}")
 
 
@@ -216,7 +229,7 @@ def main():
     parser.add_argument("--out", required=True)
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--batch", type=int, default=8)
-    parser.add_argument("--lr", type=float, default=1e-3)
+    parser.add_argument("--lr", type=float, default=3e-4)
     parser.add_argument("--workers", type=int, default=0)
     parser.add_argument("--base-channels", type=int, default=16)
     parser.add_argument("--seed", type=int, default=42)
