@@ -26,7 +26,7 @@ def _materialise_files(files):
 
 def _disclaimer(settings):
     try:
-        data = json.loads(settings.disclaimer_path.read_text())
+        data = json.loads(settings.disclaimer_path.read_text(encoding="utf-8"))
         return Disclaimer(en=data["en"], hi=data["hi"])
     except (OSError, ValueError, KeyError):
         return Disclaimer(

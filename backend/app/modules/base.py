@@ -51,7 +51,7 @@ class ONNXClassificationModule:
         if not self.available():
             return "unavailable"
         try:
-            return str(json.loads(self.card_path.read_text()).get("version", "unknown"))
+            return str(json.loads(self.card_path.read_text(encoding="utf-8")).get("version", "unknown"))
         except (OSError, ValueError):
             return "unknown"
 
@@ -115,7 +115,7 @@ class ONNXClassificationModule:
 _REGISTRY_BY_ID = {}
 try:
     registry_path = Path(__file__).resolve().parents[3] / "shared" / "findings_registry.json"
-    data = json.loads(registry_path.read_text())
+    data = json.loads(registry_path.read_text(encoding="utf-8"))
     _REGISTRY_BY_ID = {item["id"]: item for item in data.get("findings", [])}
 except (OSError, ValueError, KeyError):
     pass

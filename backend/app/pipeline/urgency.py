@@ -61,7 +61,7 @@ def _evaluate(expression: str, values: dict[str, object]) -> bool:
 
 
 def evaluate_urgency(findings: list[Finding], metrics: Metrics | dict, policy_path: Path) -> Urgency:
-    policy = yaml.safe_load(Path(policy_path).read_text())
+    policy = yaml.safe_load(Path(policy_path).read_text(encoding="utf-8"))
     metrics_dict = metrics if isinstance(metrics, dict) else metrics.model_dump()
     positive_ids = {finding.id for finding in findings if finding.positive}
     values = {finding_id: finding_id in positive_ids for finding_id in positive_ids}
