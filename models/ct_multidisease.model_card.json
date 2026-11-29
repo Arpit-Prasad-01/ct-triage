@@ -38,6 +38,7 @@
   "logits": 2.473592758178711e-06,
   "features": 1.1682510375976562e-05
  },
- "notes": "Screening/demo only: own re-split, single-source 2D JPG training/evaluation, and correct DICOM window is not verified. Metrics are not clinical validation.",
- "latency_source_file": "models/latency_table.json"
+ "notes": "Screening/demo only: own re-split uses aHash distance <= 2. Train has 5,000 files / 2,303 groups, val has 750 / 331 groups, and test has 750 / 330 groups; the 330-group figure is TEST only and no group crosses splits. Among 750 test images, train matches were 405 at distance <= 4, 560 at <= 6, and 656 at <= 10. Patient ID is unavailable, so patient-level leakage cannot be ruled out; effective test n is about 330, not 750. Data is single-source 2D JPG and the correct DICOM window is not verified. Metrics are not clinical validation.",
+ "latency_source_file": "models/latency_table.json",
+ "latency_note": "Approximately 29 ms per 30 slices, FP32 model inference only; full pipeline is not included. INT8 was slower and its accuracy was not checked."
 }

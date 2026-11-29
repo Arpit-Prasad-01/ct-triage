@@ -30,9 +30,13 @@ Raw data is NOT in this repo (data/ is git-ignored). RSNA and CQ500 must never b
   Ischemic Stroke, Normal, Traumatic Skull Fracture). Authors' split 1000/150/150 per class.
 - Problem found: authors' Validation and Test are identical (750 files, 352 unique hashes).
 - Fix: our own re-split on near-duplicate groups (aHash distance <= 2).
-  Train 5,000 files / 2,303 groups, val 750 / 331, test 750 / 330. No group crosses splits.
-- Limits: no patient ID (group is not patient); effective test n is about 330, not 750;
-  single source, 2D JPG with no HU; screening/demo only.
+  Train has 5,000 files / 2,303 groups, val has 750 / 331 groups, and test has
+  750 / 330 groups. The 330-group figure is for TEST only. No group crosses splits.
+  Among 750 test images, a train match was found for 405 images at distance <= 4,
+  560 at distance <= 6, and 656 at distance <= 10.
+- Limits: no patient ID is available, so patient-level leakage cannot be ruled out;
+  a hash group is not a patient. Effective test n is about 330, not 750.
+  The data is single-source 2D JPG with no HU. Screening/demo only.
 
 ## 4. Brain Tumor MRI Dataset V5 (Mendeley, Hira et al. 2025)
 - DOI: 10.17632/zwr4ntf94j.5. Licence: CC BY 4.0 (confirmed on the page). Newer versions exist (v9).
