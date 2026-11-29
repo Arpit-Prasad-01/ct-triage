@@ -10,14 +10,14 @@ Mentor: ________ | Presentation window (email): 3rd-7th Dec (tentative) | Final 
 - [ ] Report prescribed-format file mili aur map hua
 
 ## P1 - ML
-- [ ] Data audit + data card + patient-wise splits
-- [ ] ICH classifier trained + val AUC
-- [ ] CQ500 external test
-- [ ] NeuroVision 5-class (infarct / hydrocephalus / fracture)
+- [x] Data audit + data card + patient-wise splits (MRI split not fixed: 276 test files also in train)
+- [x] ICH classifier trained + val AUC (val mean 0.914; RSNA test any 0.962)
+- [x] CQ500 external test (any AUC 0.882, target 0.90 missed; 471 scans)
+- [x] NeuroVision 5-class (infarct / hydrocephalus / fracture) (own re-split; screening/demo only)
 - [ ] Segmentation (masks ya pseudo-masks) + Dice
-- [ ] CT tumor + MRI tumor
+- [ ] CT tumor + MRI tumor (MRI trained, demo/screening only; CT tumor: no data, IEEE needs subscription)
 - [ ] Bonus: dementia (demo-only), MS, PHE (ya "skipped")
-- [ ] ONNX + CAM + INT8 + latency table
+- [ ] ONNX + CAM + INT8 + latency table (ONNX + CAM done for 3 models; INT8 + latency pending)
 - [ ] model_cards me final numbers; registry status updated
 
 ## P2 - Pipeline / safety / testing
@@ -48,4 +48,5 @@ Mentor: ________ | Presentation window (email): 3rd-7th Dec (tentative) | Final 
 - [ ] Acceptance checklist (`06_TESTING_VALIDATION.md` E)
 
 ## Last done (har session ke baad 2 line)
-- (date/time) - who - kya kiya - agla step
+- 29-11-2026 - P1 - data audit, ICH train + RSNA test + CQ500 external test, NeuroVision + MRI train, data card, eval scripts pushed - agla: INT8 + latency, segmentation decision
+- 29-11-2026 - P1 - note: MRI test has 276 duplicate files from train (optimistic); CT tumor data not accessible
