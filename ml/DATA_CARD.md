@@ -1,0 +1,48 @@
+# P1 Data Card
+
+Research prototype, decision support only. Numbers are measured by us unless marked.
+Raw data is NOT in this repo (data/ is git-ignored). RSNA and CQ500 must never be re-hosted.
+
+## 1. RSNA Intracranial Hemorrhage Detection (training + internal test)
+- Source: Kaggle competition, stage_2_train DICOM + labels.
+- Licence: non-commercial, no redistribution (per project docs/02).
+- Used: subset of 52,304 slices from 14,984 patients, sampled by us (not natural prevalence).
+- Split: patient-wise, seed 42. Train 41,757 / val 5,262 / test 5,285. Patient overlap = 0.
+- Epidural positives: train 2,480 / val 380 / test 285.
+- Test set: about 62% slices are any-hemorrhage positive, so PPV on it is not realistic.
+- Limits: slice-level labels, bootstrap CI is slice-level (optimistic, not patient-level).
+
+## 2. CQ500 (external test only, never trained on)
+- Source: Chilamkurthy et al., Lancet 2018 (arXiv:1803.05854). Original site was unreachable,
+  used the Kaggle mirror crawford/qureai-headct (40.89 GB).
+- Licence: CC BY-NC-SA 4.0 as shown on the Kaggle page. Do not re-host.
+- Used: 471 scans. The mirror has 473 of the original 491; 2 had no usable series.
+- One series per scan: no contrast in name, not bone kernel, thickness near 5 mm preferred.
+- Labels: majority vote of 3 radiologists (2 of 3).
+- Positives (471 scans): ICH 197, IPH 129, IVH 26, SDH 49, EDH 12, SAH 57,
+  calvarial fracture 33, mass effect 122, midline shift 63.
+- Limits: kernels SB and SA not understood; EDH has only 12 positives (very wide CI);
+  some scans are JPEG Lossless (needs pylibjpeg).
+
+## 3. NeuroVision-CT (infarct / hydrocephalus / fracture)
+- Source: Mendeley Data mcgz47rsg2 v2. Licence: CC BY 4.0 per project docs (to confirm on the page).
+- Size: 6,500 JPG, 512x512, 5 classes (Hydrocephalus, Intracerebral Hemorrhage,
+  Ischemic Stroke, Normal, Traumatic Skull Fracture). Authors' split 1000/150/150 per class.
+- Problem found: authors' Validation and Test are identical (750 files, 352 unique hashes).
+- Fix: our own re-split on near-duplicate groups (aHash distance <= 2).
+  Train 5,000 files / 2,303 groups, val 750 / 331, test 750 / 330. No group crosses splits.
+- Limits: no patient ID (group is not patient); effective test n is about 330, not 750;
+  single source, 2D JPG with no HU; screening/demo only.
+
+## 4. Brain Tumor MRI Dataset V5 (Mendeley, Hira et al. 2025)
+- DOI: 10.17632/zwr4ntf94j.5. Licence: CC BY 4.0 (confirmed on the page). Newer versions exist (v9).
+- Size: 12,064 JPG, 512x512, T1 contrast-enhanced, 4 classes (glioma, meningioma, notumor, pituitary).
+- Authors' split: train 9,650 / test 2,414.
+- Problem found: 12,064 files have only 10,892 unique hashes; 276 of the 2,414 test files
+  are byte-identical to train files.
+- So test metrics are optimistic. No patient ID. Screening/demo only. Not re-split yet.
+
+## 5. Not used / not accessed
+- IEEE DataPort Brain CT (DOI 10.21227/n9jf-tp19): subscription required, not accessed.
+  ct_tumor has no training data.
+- TBI-HemoCT, BRISC, BHX, other mask datasets: not downloaded.
