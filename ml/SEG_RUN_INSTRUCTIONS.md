@@ -16,7 +16,7 @@ seg_slices/
 
 Each NPZ contains `img` `(N,3,256,256)` uint8, `mask` `(N,256,256)` uint8, `slice_index`, and `zooms`. Validation/test may additionally contain `mask_native` `(N,512,512)`.
 
-The loader assumes `zooms` is `(dz, dy, dx)` in millimetres. This order is not documented by the data owner; verify it on the real files before using volume numbers.
+The order of the three `zooms` values is not verified. The code keeps the volume formula easy to change and currently uses only `product(zooms) / 1000` for cubic centimetres. On the verified CT-108 files, `[0.496, 0.496, 0.684]` gives a product-based volume of 493.4 cm3. Do not interpret individual zoom positions as `(dz, dy, dx)`.
 
 Images are divided by 255 and ImageNet-normalised with mean `(0.485, 0.456, 0.406)` and std `(0.229, 0.224, 0.225)`.
 
@@ -28,7 +28,7 @@ From the repository root:
 python -m pytest -q ml/test_seg_synthetic.py
 ```
 
-This creates tiny synthetic NPZ files in a temporary directory, runs one training epoch, selects a threshold on validation only, evaluates the test scan once, exports ONNX, and checks PyTorch/ONNX Runtime parity. It does not create repository model files.
+This creates tiny synthetic NPZ files in a temporary directory, runs one training epoch, selects a threshold on validation only, evaluates the test scan once, exports ONNX, and checks PyTorch/ONNX Runtime parity when onnxruntime is installed. If onnxruntime is missing, export still succeeds and records parity as `not run`; it does not create repository model files.
 
 ## Kaggle training
 
@@ -64,7 +64,20 @@ python ml/eval_ich_seg.py \
   --batch 16
 ```
 
-Dice is computed per scan at native resolution. Predictions are upsampled to `mask_native` resolution before comparison. Volume is `positive_voxels * dz * dy * dx / 1000`; this is conditional on the zoom-order assumption above. `CT-108` is printed separately when present.
+Dice is computed per scan at native resolution. Predictions are upsampled to `mask_native` resolution before comparison. Volume is `positive_voxels * product(zooms) / 1000`; only the product is used because the individual zoom axis order is not verified. `CT-108` is printed separately when present.
+
+For a validation-only per-scan report without selecting a threshold or reading TEST, run:
+
+```bash
+python ml/report_val_dice_per_scan.py \
+  --data /kaggle/input/<seg-dataset>/seg_slices \
+  --checkpoint /kaggle/working/ct_ich_seg/best.pt \
+  --out /kaggle/working/ct_ich_seg_val_dice.json \
+  --threshold 0.5 \
+  --batch 16
+```
+
+The report treats two empty masks as Dice 1.0 and exactly one empty mask as Dice 0.0. The training script's batch-wise validation Dice can be biased because an all-empty batch receives a score of 1.0; use the per-scan report when reviewing validation behavior.
 
 ## ONNX export
 
@@ -84,6 +97,13 @@ ct_ich_seg.onnx
 ct_ich_seg.model_card.json
 ```
 
-ONNX input is `images` `(N,3,H,W)` float32. Output is `mask_logits` `(N,1,H,W)`. The export performs a random-batch PyTorch/ONNX Runtime parity check and fails if maximum absolute difference is at least `1e-3`.
+ONNX input is `images` `(N,3,H,W)` float32. Output is `mask_logits` `(N,1,H,W)`. If onnxruntime is present, export performs a random-batch parity check and fails if maximum absolute difference is at least `1e-3`. If it is absent, the model card records `parity_status: "not run"` and null parity. Run the check later with:
+
+```bash
+python ml/export_ich_seg_onnx.py --parity-check \
+  --checkpoint /path/to/best.pt \
+  --onnx /path/to/ct_ich_seg.onnx \
+  --card /path/to/ct_ich_seg.model_card.json
+```
 
 The model card keeps unknown values null. Never commit `.onnx`, `.pt`, `.npy`, datasets, patient data, `.env`, or secrets.

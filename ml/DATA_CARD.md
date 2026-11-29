@@ -42,7 +42,16 @@ Raw data is NOT in this repo (data/ is git-ignored). RSNA and CQ500 must never b
   are byte-identical to train files.
 - So test metrics are optimistic. No patient ID. Screening/demo only. Not re-split yet.
 
-## 5. Not used / not accessed
+## 5. Seg-CQ500 (segmentation labels)
+- Public record: [Zenodo 8063221](https://zenodo.org/records/8063221), DOI `10.5281/zenodo.8063221`.
+- Dataset: 3D intracranial-haemorrhage masks for 51 CT scans from CQ500, labelled by two trained radiologists.
+- Licence: **Creative Commons Attribution 4.0 International (CC BY 4.0)**. This is verified in the Zenodo API metadata (`license.id = cc-by-4.0`) and the NIAID catalogue entry.
+- Citation requested by the record: Spahr A, Ståhle J, Wang C, Kaijser M (2023), *Label-efficient deep semantic segmentation of intracranial hemorrhages in CT-scans*, Frontiers in Neuroimaging 2:1157565, DOI `10.3389/fnimg.2023.1157565`.
+- Private working layout used by the segmentation scripts: 33 train / 6 val / 12 test scans, with per-scan NPZ files and `seg_split.json`. The real files are not in this repository.
+- Volume caveat: the axis order of `zooms` is not verified. Code uses only `product(zooms) / 1000`; verified CT-108 values `[0.496, 0.496, 0.684]` give 493.4 cm3 by that product. Do not label the three values as `(dz, dy, dx)`.
+- Metrics: real training/test metrics are pending. No segmentation metric is claimed here.
+
+## 6. Not used / not accessed
 - IEEE DataPort Brain CT (DOI 10.21227/n9jf-tp19): subscription required, not accessed.
   ct_tumor has no training data.
 - TBI-HemoCT, BRISC, BHX, other mask datasets: not downloaded.

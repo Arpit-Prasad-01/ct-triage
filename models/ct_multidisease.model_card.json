@@ -23,15 +23,21 @@
   "normal"
  ],
  "metrics": {
-  "internal": null,
+  "internal": {
+   "source_file": "models/multidisease_test_metrics.json",
+   "n": 750,
+   "accuracy": 0.988,
+   "macro_auc_ovr": 0.9993444444444444
+  },
   "external_cq500": null
  },
  "int8": false,
- "latency_ms_per_slice_cpu": null,
+ "latency_ms_per_slice_cpu": 0.96,
  "date_trained": "2026-11-29",
  "parity_max_abs_diff": {
   "logits": 2.473592758178711e-06,
   "features": 1.1682510375976562e-05
  },
- "notes": "Research prototype. Not clinically validated."
+ "notes": "Screening/demo only: own re-split, single-source 2D JPG training/evaluation, and correct DICOM window is not verified. Metrics are not clinical validation.",
+ "latency_source_file": "models/latency_table.json"
 }

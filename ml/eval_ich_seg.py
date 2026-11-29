@@ -89,7 +89,7 @@ def evaluate(args):
         "test_mean_volume_error_cm3": mean_volume_error,
         "test_scans": test_rows,
         "test_CT-108": ct108,
-        "zooms_assumption": "zooms are ordered (dz, dy, dx) in millimetres; verify on real files",
+        "zooms_assumption": "zoom axis order is not verified; volume uses only product(zooms) in mm^3 / 1000",
     }
     output = Path(args.out)
     output.parent.mkdir(parents=True, exist_ok=True)

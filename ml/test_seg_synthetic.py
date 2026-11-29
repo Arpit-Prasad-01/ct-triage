@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from eval_ich_seg import evaluate
 from export_ich_seg_onnx import export
+from report_val_dice_per_scan import report_val
 from train_ich_seg import train
 
 
@@ -43,9 +44,15 @@ def test_train_evaluate_export_end_to_end(tmp_path):
     result = evaluate(type("Args", (), {"data": str(data), "checkpoint": str(out / "best.pt"), "out": str(metrics_path), "batch": 2, "seed": 7, "cpu": True})())
     assert result["threshold_selected_on"] == "val"
     assert result["test_scans"] and result["test_CT-108"] is None
+    val_report = report_val(type("Args", (), {"data": str(data), "checkpoint": str(out / "best.pt"), "out": str(tmp_path / "val.json"), "threshold": 0.5, "batch": 2, "seed": 7, "cpu": True})())
+    assert val_report["split"] == "val"
+    assert "test" not in val_report
     export_dir = tmp_path / "models"
     onnx_path, card_path = export(out / "best.pt", export_dir, input_size=32, seed=7)
     assert onnx_path.exists()
     card = json.loads(card_path.read_text(encoding="utf-8"))
     assert card["model_group"] == "ct_ich_seg"
     assert card["metrics"] == {}
+    assert card["parity_status"] in {"passed", "not run"}
+    if card["parity_status"] == "not run":
+        assert card["parity_max_abs_diff"]["mask_logits"] is None

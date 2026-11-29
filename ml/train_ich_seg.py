@@ -2,8 +2,8 @@
 
 The private dataset is not included. Each scan NPZ contains img, mask,
 slice_index, and zooms; validation/test may also contain mask_native.
-Assumption: zooms are ordered (dz, dy, dx) in millimetres. Verify this
-against the real files before using reported volumes.
+The zoom-axis order is not verified. The volume code deliberately uses only
+the product of the three zoom values in millimetres, divided by 1000.
 """
 from __future__ import annotations
 
