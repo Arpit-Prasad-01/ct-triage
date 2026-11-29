@@ -7,4 +7,5 @@ class CTMultidiseaseModule(ONNXClassificationModule):
     finding_ids = ("ct_ich_any", "ct_infarct", "ct_hydrocephalus", "ct_fracture", "ct_normal")
     modality = "CT"
     status = "screening"
+    use_registry_status = False
     task = "multiclass"

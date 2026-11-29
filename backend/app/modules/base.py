@@ -30,6 +30,7 @@ class ONNXClassificationModule:
     status = "screening"
     task = "multiclass"
     threshold = 0.5
+    use_registry_status = True
 
     def __init__(self, models_dir: Path, agg: str = "topk_mean"):
         self.models_dir = Path(models_dir)
@@ -104,7 +105,7 @@ class ONNXClassificationModule:
                 compartment=metadata.get("compartment", "parenchyma"),
                 probability=float(probability),
                 positive=positive,
-                status=metadata.get("status", self.status),
+                status=metadata.get("status", self.status) if self.use_registry_status else self.status,
                 demo=False,
                 details=FindingDetails(class_=class_name),
                 has_overlay=False,

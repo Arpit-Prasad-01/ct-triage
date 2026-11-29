@@ -139,6 +139,19 @@ def _read_nifti(name: str, raw: bytes) -> Volume:
     return Volume("MRI", array.astype(np.float32), spacing, "nifti", {"filename": name})
 
 
+def _sniff_name(name: str, raw: bytes) -> str:
+    """Give a nameless upload (raw bytes) a file extension from its first bytes."""
+    if name.lower().endswith((".dcm", ".png", ".jpg", ".jpeg", ".bmp", ".nii", ".nii.gz", ".zip")):
+        return name
+    if raw[:8] == b"\x89PNG\r\n\x1a\n":
+        return name + ".png"
+    if raw[:3] == b"\xff\xd8\xff":
+        return name + ".jpg"
+    if raw[:2] == b"\x1f\x8b":
+        return name + ".nii.gz"
+    return name
+
+
 def _expand_items(items: Iterable[object]) -> list[tuple[str, bytes]]:
     expanded = []
     for item in items:
@@ -157,7 +170,7 @@ def _expand_items(items: Iterable[object]) -> list[tuple[str, bytes]]:
             except Exception as exc:
                 raise PipelineError("CORRUPT_FILE", f"Could not read ZIP: {name}") from exc
         else:
-            expanded.append((name, raw))
+            expanded.append((_sniff_name(name, raw), raw))
     return expanded
 
 
