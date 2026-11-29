@@ -1,10 +1,17 @@
 # P1 skipped and pending items
 
-This project is a research prototype for decision support. The items below are not clinical coverage claims.
+This project is a research prototype for decision support. These notes are not clinical coverage claims.
+
+## Owner-reported segmentation run
+
+Owner-reported local commits `852cb3d` (training fix) and `ec9b3d3` (segmentation card) are not present in this repository state. Owner-reported facts: 33/6/12 train/VAL/TEST scans, 40 epochs, VAL-selected threshold `0.80` at the upper edge of the `0.2–0.8` grid, VAL mean Dice `0.682`, TEST n=12 mean Dice `0.493`, mean volume error `51.71 cm3`. Without CT-108, n=11 Dice `0.538` and error `11.78 cm3`; CT-108 was predicted `2.5` versus actual `493.4 cm3`, with cause unknown. Random-input ONNX parity reportedly passed for batches 1/2/5/30 at 256x256. Segmentation latency was not measured.
+
+These are explicitly **owner-reported**, not independently verified here. Segmentation remains **EXPERIMENTAL / DEMO ONLY**; a small or empty mask must not rule out bleed or lower urgency.
 
 ## Skipped
 
-- **CT tumor:** skipped because no training data was available. IEEE DataPort access was not available in the current repository evidence.
+- **CT tumor:** skipped because no training data was available. IEEE DataPort access was not available in current repository evidence.
+- **Segmentation pipeline integration:** skipped for this batch; no final model card is created here and no real model file is present.
 
 ## To be confirmed by the team
 
@@ -12,10 +19,11 @@ This project is a research prototype for decision support. The items below are n
 - **MS lesions:** bonus MRI segmentation module; confirm data-license access before implementation.
 - **PHE:** perihematomal edema segmentation; confirm dataset and whether this remains bonus scope.
 
-## Still pending
+## Still pending / missing in this repository
 
-- Real Seg-CQ500 training and test results for `ct_ich_seg`.
-- Verification of the three `zooms` axis meanings. Current code uses only their product for volume.
-- Original NeuroVision notebook remains outside the repository. `ml/nv_resplit.py` is a path-parameterized reproduction of the supplied source cells.
-- Real Seg-CQ500 data preparation remains untested here. `ml/prepare_seg_data.py` is a path-parameterized reproduction of the supplied source cells, but no dataset was included or generated in the repository.
-- Real model files and a later ONNX Runtime parity run on the target machine.
+- Real owner-local checkpoint and `models/ct_ich_seg.model_card.json` from commits `852cb3d`/`ec9b3d3`.
+- Independent rerun of real Seg-CQ500 preparation, training, metrics, volume error, and parity.
+- Segmentation latency measurement.
+- Verification of the three `zooms` axis meanings; current code uses only their product for volume.
+- Original NeuroVision notebook remains outside the repository. `ml/nv_resplit.py` is a path-parameterized reproduction of supplied source cells.
+- Real model files and target-machine ONNX Runtime parity run.

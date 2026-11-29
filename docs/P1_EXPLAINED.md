@@ -1,50 +1,31 @@
 # P1 ka simple explanation
 
-Ye repo research prototype hai. Iska output diagnosis nahi hai. NeuroVision module sirf screening/demo ke liye hai, aur segmentation ke real results abhi **PENDING** hain.
+Ye repo research prototype hai. Iska output diagnosis nahi hai. Segmentation **EXPERIMENTAL / DEMO ONLY** hai. Chhota ya khali mask bleed ko rule out karne ya urgency kam karne ke liye use nahi hoga.
 
-## Segmentation mein kya add hua
+## Segmentation: repo code aur owner-reported run
 
-`ml/prepare_seg_data.py` supplied source cells ke basis par NIfTI CT aur ICH mask read karta hai. Yeh LAS orientation check karta hai, axial view banata hai, teen fixed CT windows use karta hai, 256x256 images banata hai, training mein source wala slice step rakhta hai, aur VAL/TEST ke liye native mask save karta hai. Split seed 42, volume ordering, window values, orientation conversion, resize mode, aur mask threshold source ke jaise hi rakhe gaye hain.
+Repo mein `ml/prepare_seg_data.py`, `ml/eval_ich_seg.py`, aur `ml/export_ich_seg_onnx.py` code maujood hai. Preparation source-cell path se CT windows, 256x256 antialias bilinear resize, 8-bit rounding, masks aur split NPZ banane ke liye hai. Real data par in scripts ka execution is repository mein **NOT TESTED** hai. `ml/train_ich_seg.py` ko is patch mein touch nahi kiya; owner ka training fix local commit `852cb3d` mein reported hai.
 
-`ml/report_val_dice_per_scan.py` VAL-only report banata hai. Yeh TEST read nahi karta, threshold select nahi karta, aur checkpoint change nahi karta. Real Dice result **PENDING** hai kyunki repository mein real data/checkpoint nahi hai. Synthetic test real Seg-CQ500 test nahi hai.
+Owner-reported local run (repo mein independently verified nahi): split 33/6/12 scans, 40 epochs; threshold `0.80` VAL par choose hua, `0.2–0.8` grid ka upper edge. VAL mean Dice `0.682`. TEST n=12 mean Dice `0.493`, mean volume error `51.71 cm3`. CT-108 ko hata kar secondary n=11 Dice `0.538`, error `11.78 cm3`. CT-108 lagbhag poora miss hua: predicted `2.5` vs actual `493.4 cm3`; wajah **unknown**.
 
-## NeuroVision re-split
+Owner ke mutabik ONNX input 256x256 hai aur random-input parity batch 1, 2, 5, 30 pass hui. Is repo mein real ONNX/card available nahi, isliye parity yahan rerun nahi hui. Segmentation latency measure nahi hui.
 
-`ml/nv_resplit.py` source logic ke hisaab se 16x16 binary average-hash distance `<= 2` par groups banata hai. Repo report ke hisaab se train 5,000 files / 2,303 groups, val 750 / 331 groups, aur test 750 / 330 groups hain. 330 groups sirf TEST ke hain; no group crosses splits. Effective test n about 330 hai, 750 nahi. 750 test images mein nearest train match count distance `<=4` par 405, `<=6` par 560, aur `<=10` par 656 hai. Patient ID available nahi hai, isliye patient-level leakage ko rule out nahi kar sakte. Is wajah se model card mein sirf screening/demo wording rakhi gayi hai.
+Owner-reported training fix commit `852cb3d` aur segmentation card commit `ec9b3d3` laptop ke local commits hain; is repo patch mein unhe reproduce/claim nahi kiya gaya. Models/data files commit nahi kiye gaye.
 
-## Latency note
+## ICH classifier, MRI aur ONNX parity
 
-`models/latency_table.json` mein approximately 29 ms/30 slices **ct_multidisease** ke FP32 model-only entry se aata hai:
+ICH classifier ke repo evidence mein `models/test_metrics.json` ka any-ICH AUC `0.9623`, sensitivity `0.9068`, specificity `0.8738` hai. CQ500 external max aggregation AUC `0.8819` hai, `0.90` target se neeche, aur specificity `0.1971` hai. ICH classifier thresholds is task mein change nahi kiye gaye.
 
-```json
-"ct_multidisease": {
-  "fp32": {
-    "30_slices": {
-      "slices": 30,
-      "runs": 10,
-      "median_ms": 28.9,
-      "min_ms": 27.0,
-      "max_ms": 33.2,
-      "ms_per_slice": 0.96
-    }
-  }
-}
-```
+MRI tumor ke checked files `models/mri_tumor.model_card.json`, `models/test_metrics.json`, `models/cq500_metrics.json`, `models/multidisease_test_metrics.json`, `models/latency_table.json`, aur `ml/train_mri_tumor.py` hain. MRI internal/external metrics repo mein missing/null hain. Existing evidence mein 2,414 test files mein 276 byte-identical train duplicates documented hain; additional near-duplicate result **MISSING in repo** hai. MRI screening/demo only hai.
 
-Ismein poori pipeline include nahi hai. INT8 slower tha aur uski accuracy check nahi hui.
+Repo model cards mein recorded classifier parity values hain: ICH logits `4.29e-6`, features `1.48e-5`; ct_multidisease logits `2.47e-6`, features `1.17e-5`; MRI logits `1.91e-6`, features `1.43e-5`. Yeh real model files yahan available nahi, isliye target-machine rerun **MISSING** hai. Segmentation parity ke owner-reported batch results alag hain aur upar diye gaye hain.
 
-## ICH classifier, MRI model aur ONNX parity
+## NeuroVision aur latency
 
-ICH classifier ke internal metrics slice-level hain: `models/test_metrics.json` mein any-ICH AUC `0.9623`, sensitivity `0.9068`, aur specificity `0.8738` hai. CQ500 external report mein max aggregation par AUC `0.8819` hai, jo `0.90` target se neeche hai, aur specificity `0.1971` hai. Model card isliye low-specificity aur false-alarm limitation clearly rakhta hai.
+`ml/nv_resplit.py` aHash distance `<=2` grouping logic use karta hai. Repo data-card counts Train 5,000 files / 2,303 groups, VAL 750 / 331 groups, TEST 750 / 330 groups report karte hain. 330 groups sirf TEST ke hain; patient ID nahi hai, isliye patient-level leakage rule out nahi kar sakte. Model screening/demo only hai.
 
-MRI tumor model ke model card mein internal aur external metrics **MISSING** hain. Checked files: `models/mri_tumor.model_card.json`, `models/test_metrics.json`, `models/cq500_metrics.json`, `models/multidisease_test_metrics.json`, `models/latency_table.json`, aur `ml/train_mri_tumor.py`. Card ke mutabik 2,414 MRI test files mein se 276 training files ke byte-identical duplicates hain, isliye reported test performance optimistic ho sakti hai. Isse alag additional near-duplicate result **MISSING in repo** hai. MRI module screening/demo only hai.
+`models/latency_table.json` ka ~29 ms/30 slices entry `ct_multidisease` FP32 model-only hai, poori pipeline nahi. Segmentation latency **PENDING / not measured** hai. INT8 accuracy checked nahi hui.
 
-ONNX parity ke liye model cards max absolute differences record karte hain: ICH classifier logits `4.29e-6` aur features `1.48e-5`; ct_multidisease logits `2.47e-6` aur features `1.17e-5`; MRI logits `1.91e-6` aur features `1.43e-5`. Real model files repository mein nahi hain, isliye target-machine parity rerun **MISSING** hai.
+## Scope aur limitations
 
-## Is change mein kya nahi kiya
-
-`ml/train_ich_seg.py` ko touch nahi kiya. Findings registry aur progress checklist ko edit nahi kiya; unke liye sirf `docs/P1_PROPOSED_CHANGES.md` mein draft suggestions hain. Dementia, MS, aur PHE team confirmation pending hain. CT tumor ke liye training data missing hai.
-
-## Source se difference
-
-Do required path changes kiye gaye: notebook ke embedded paths ko CLI arguments banaya gaya, aur generated files user ke diye output paths mein jaate hain. Safety ke liye `--out` ko base ke equal, base ke andar, ya base ke ancestor hone par reject kiya gaya; existing non-empty output, base ke andar manifest, aur symlink output bhi reject hote hain. Source ka `rmtree` hata diya gaya. NeuroVision source cell ka optional matplotlib preview add nahi kiya gaya; grouping, assignment, manifest, symlink output, aur near-duplicate counts rakhe gaye hain. Windows symlink behavior **NOT TESTED** hai. Koi dataset, notebook, token, ya model artifact commit nahi kiya gaya.
+`ml/train_ich_seg.py`, `shared/`, aur `docs/API_CONTRACT.md` ko is task mein change nahi kiya. CT tumor data/model **MISSING** hai. Dementia, MS aur PHE team confirmation **PENDING** hain. Real data preparation, real checkpoint testing, segmentation latency aur target-machine parity **NOT TESTED/MISSING** hain.
