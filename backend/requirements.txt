@@ -1,0 +1,12 @@
+numpy
+pydantic
+pydicom
+pillow
+nibabel
+scipy
+onnxruntime
+onnx
+pyyaml
+pylibjpeg
+pylibjpeg-libjpeg
+pytest

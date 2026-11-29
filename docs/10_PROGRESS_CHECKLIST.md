@@ -21,17 +21,17 @@ Mentor: ________ | Presentation window (email): 3rd-7th Dec (tentative) | Final 
 - [ ] model_cards me final numbers; registry status updated
 
 ## P2 - Pipeline / safety / testing
-- [ ] DICOM read + anonymise + HU
-- [ ] Preprocess (3 windows)
-- [ ] Input guard + tests
-- [ ] Metrics (volume etc.)
-- [ ] Midline / mass effect
-- [ ] CAM explain / overlays
-- [ ] Urgency policy
-- [ ] Note EN/HI/WhatsApp (+ SLM optional) + schema validity rate
-- [ ] ASPECTS estimate (experimental label)
-- [ ] Real ONNX models integrated; e2e demo pack
-- [ ] Test log + failure gallery + offline test
+- [x] DICOM read + anonymise + HU
+- [x] Preprocess (3 windows; multidisease DICOM window remains unverified)
+- [x] Input guard + tests
+- [x] Metrics (volume etc.; no mask/spacing means no guessed volume)
+- [x] Midline / mass effect (heuristic estimate only)
+- [x] CAM explain / overlays (attention heatmap, not segmentation)
+- [x] Urgency policy (safe YAML parser; placeholder thresholds)
+- [x] Note EN/HI/WhatsApp (+ SLM optional); schema-validity rate not measured
+- [x] ASPECTS estimate (experimental label; score remains null)
+- [ ] Real ONNX models integrated; e2e demo pack (dummy ONNX tests pass; real weights pending)
+- [x] Test log + offline test; failure gallery pending because no anonymised real failures were supplied
 
 ## P3 - App / website / deploy / docs
 - [ ] FastAPI routes per contract
