@@ -16,6 +16,19 @@ Training fix commit `852cb3d` aur segmentation card commit `ec9b3d3` is branch m
 
 ICH classifier ke repo evidence mein `models/test_metrics.json` ka any-ICH AUC `0.9623`, sensitivity `0.9068`, specificity `0.8738` hai. CQ500 external max aggregation AUC `0.8819` hai, `0.90` target se neeche, aur specificity `0.1971` hai. ICH classifier thresholds is task mein change nahi kiye gaye.
 
+`models/cq500_metrics.json` ke repo evidence ke mutabik CQ500 par 471 scans, study-level `max` aggregation, aur RSNA validation thresholds use hue. Ye Kaggle evaluation preprocessing ke results hain; current pipeline ka resize alag hai. Format: **AUC / sensitivity / specificity**.
+
+| ICH class | AUC / sensitivity / specificity |
+|---|---:|
+| Any | `0.882 / 0.990 / 0.197` |
+| Epidural | `0.810 / 1.000 / 0.237` (12 positive) |
+| Intraparenchymal | `0.878 / 0.915 / 0.456` |
+| Intraventricular | `0.982 / 1.000 / 0.465` |
+| Subarachnoid | `0.913 / 0.965 / 0.312` |
+| Subdural | `0.875 / 0.959 / 0.258` |
+
+Registry badge: ICH classifier findings `screening`; `ct_ich_seg` `demo-only`. TBI-HemoCT evaluation result is **MISSING** in this repo.
+
 MRI overlap (owner's saved test run): of 2414 test images, 1874 (77.6%) had a near-duplicate in Train (16x16 average hash, distance <= 10 of 256; loose threshold) and 1457 (60.4%) had an exact hash match (not the same as byte-identical; 276 files are byte-identical). Test accuracy 0.955 and macro AUC 0.996 are not evidence of performance on new data. Screening/demo only.
 
 Repo model cards mein recorded classifier parity values hain: ICH logits `4.29e-6`, features `1.48e-5`; ct_multidisease logits `2.47e-6`, features `1.17e-5`; MRI logits `1.91e-6`, features `1.43e-5`. Yeh real model files yahan available nahi, isliye target-machine rerun **MISSING** hai. Segmentation parity ke owner-reported batch results alag hain aur upar diye gaye hain.
@@ -28,4 +41,4 @@ Repo model cards mein recorded classifier parity values hain: ICH logits `4.29e-
 
 ## Scope aur limitations
 
-`ml/train_ich_seg.py`, `shared/`, aur `docs/API_CONTRACT.md` ko is task mein change nahi kiya. CT tumor data/model **MISSING** hai. Dementia, MS aur PHE team confirmation **PENDING** hain. `prepare_seg_data.py` aur `nv_resplit.py` real data par **NOT TESTED** hain; segmentation latency measure nahi hui.
+`ml/train_ich_seg.py`, `shared/`, aur `docs/API_CONTRACT.md` ko is task mein change nahi kiya. CT tumor **not done** hai; data/model **MISSING** hai. Dementia **demo-only** hai; MS aur PHE **skipped** hain. `prepare_seg_data.py` aur `nv_resplit.py` real data par **NOT TESTED** hain; segmentation latency measure nahi hui.

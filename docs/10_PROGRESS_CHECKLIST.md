@@ -15,10 +15,10 @@ Mentor: ________ | Presentation window (email): 3rd-7th Dec (tentative) | Final 
 - [x] CQ500 external test (any AUC 0.882, target 0.90 missed; 471 scans)
 - [x] NeuroVision 5-class (infarct / hydrocephalus / fracture) (own re-split; screening/demo only)
 - [x] Segmentation (masks ya pseudo-masks) + Dice (experimental/demo only; test mean Dice 0.493 on 12 scans, below 0.70 target; CT-108 almost fully missed)
-- [ ] CT tumor + MRI tumor (MRI trained, demo/screening only; CT tumor: no data, IEEE needs subscription)
-- [ ] Bonus: dementia (demo-only), MS, PHE (ya "skipped")
+- [ ] CT tumor + MRI tumor (MRI trained, demo/screening only; CT tumor: NOT DONE, no data, IEEE needs subscription)
+- [ ] Bonus: dementia demo-only; MS and PHE skipped
 - [ ] ONNX + CAM + INT8 + latency table (ONNX + CAM done for 3 models; latency measured: FP32 ~29 ms per 30 slices on Core 5 210H, target 500 ms met; INT8 was slower and its accuracy is NOT checked, use FP32) (seg: ONNX exported, parity passed at batch 1, 2, 5, 30; seg latency not measured)
-- [ ] model_cards me final numbers; registry status updated (cards present for 4 models; registry not updated, team decision pending)
+- [ ] model_cards me final numbers; registry updated: 6 ICH classifier = screening, ct_ich_seg = demo-only
 
 ## P2 - Pipeline / safety / testing
 - [ ] DICOM read + anonymise + HU

@@ -8,6 +8,7 @@ Status is split between repository evidence and facts reported by the owner. Own
 | NeuroVision re-split safety and preparation | DONE | `ml/nv_resplit.py` ka code ready hai; real data execution yahan **NOT TESTED**. Windows symlink behavior bhi NOT TESTED hai. |
 | `ct_ich_seg` training/evaluation/export code | DONE | `ml/train_ich_seg.py`, `ml/eval_ich_seg.py`, `ml/export_ich_seg_onnx.py`; training fix commit `852cb3d`. |
 | `ct_ich_seg` model card | DONE | `models/ct_ich_seg.model_card.json` (commit `ec9b3d3`). Model weights are intentionally not in git. |
+| ICH registry badge | DONE | Six ICH classifier entries are `screening`; `ct_ich_seg` is `demo-only` in both registry files. |
 | Segmentation split | OWNER-REPORTED | Train/VAL/TEST = 33/6/12 scans; 40 epochs. Source: owner-reported local run, repo mein independently verified nahi. |
 | Segmentation threshold | OWNER-REPORTED | Threshold `0.80`, VAL par selected; `0.2–0.8` grid ka upper edge. Source: owner-reported local run. |
 | Segmentation VAL result | OWNER-REPORTED | VAL mean Dice `0.682`; repo mein independently verified nahi. |
@@ -19,8 +20,10 @@ Status is split between repository evidence and facts reported by the owner. Own
 | ICH classifier | DONE | `models/ct_ich_cls.model_card.json`, `ml/eval_external_cq500.py`; classifier thresholds unchanged. |
 | NeuroVision / CT multidisease model | DONE | `models/ct_multidisease.model_card.json`, `models/nv_resplit_manifest.json`; screening/demo limitation remains. |
 | MRI tumor model | DONE | `models/mri_tumor.model_card.json`, `ml/train_mri_tumor.py`; heavy test/train overlap recorded in card; screening/demo only. |
-| CT tumor model | MISSING | No training/data/model evidence found in this repository scope. |
+| CT tumor model | NOT DONE | No training/data/model evidence found in this repository scope. |
 | INT8 accuracy | PENDING | Accuracy was not checked in available repository evidence. |
-| Dementia/MS/PHE team decision | PENDING | No verified team confirmation found; no checklist tick claimed. |
+| Dementia | DEMO-ONLY | |
+| MS | SKIPPED | |
+| PHE | SKIPPED | |
 
 Segmentation metrics are recorded in `models/ct_ich_seg.model_card.json`. They come from the owner run and were not rerun for these docs.
