@@ -30,6 +30,7 @@ class ONNXClassificationModule:
     status = "screening"
     task = "multiclass"
     threshold = 0.5
+    class_thresholds: dict[str, float] = {}
     use_registry_status = True
 
     def __init__(self, models_dir: Path, agg: str = "topk_mean"):
@@ -96,7 +97,7 @@ class ONNXClassificationModule:
         findings = []
         for finding_id, class_name, probability in zip(self.finding_ids, self.classes, study):
             metadata = _REGISTRY_BY_ID.get(finding_id, {})
-            positive = bool(float(probability) >= self.threshold)
+            positive = bool(float(probability) >= self.class_thresholds.get(class_name, self.threshold))
             findings.append(Finding(
                 id=finding_id,
                 name_en=metadata.get("name_en", class_name.replace("_", " ").title()),

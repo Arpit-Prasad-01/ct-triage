@@ -29,3 +29,15 @@ def test_normal_is_never_a_positive_finding(tmp_path):
         assert findings["ct_normal"].positive is False
         assert findings["ct_normal"].probability == study[4]
         assert findings["ct_fracture"].positive is (study[3] >= 0.5)
+
+
+def test_ich_uses_per_class_thresholds(tmp_path):
+    import numpy as np
+    from app.modules.ct_ich_cls import CTICHModule
+    from app.modules.ct_multidisease import CTMultidiseaseModule
+
+    module = CTICHModule(tmp_path)
+    limits = np.array([module.class_thresholds[name] for name in module.classes])
+    assert all(f.positive for f in module._make_findings(limits))
+    assert not any(f.positive for f in module._make_findings(limits - 0.001))
+    assert CTMultidiseaseModule(tmp_path).class_thresholds == {}
