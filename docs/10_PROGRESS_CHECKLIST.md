@@ -14,7 +14,7 @@ Mentor: ________ | Presentation window (email): 3rd-7th Dec (tentative) | Final 
 - [x] ICH classifier trained + val AUC (val mean 0.914; RSNA test any 0.962)
 - [x] CQ500 external test (any AUC 0.882, target 0.90 missed; 471 scans)
 - [x] NeuroVision 5-class (infarct / hydrocephalus / fracture) (own re-split; screening/demo only)
-- [ ] Segmentation (masks ya pseudo-masks) + Dice
+- [ ] Segmentation (masks ya pseudo-masks) + Dice (owner-reported: VAL Dice 0.682, TEST Dice 0.493; not independently verified; experimental/demo-only)
 - [ ] CT tumor + MRI tumor (MRI trained, demo/screening only; CT tumor: no data, IEEE needs subscription)
 - [ ] Bonus: dementia (demo-only), MS, PHE (ya "skipped")
 - [ ] ONNX + CAM + INT8 + latency table (ONNX + CAM done for 3 models; latency measured: FP32 ~29 ms per 30 slices on Core 5 210H, target 500 ms met; INT8 was slower and its accuracy is NOT checked, use FP32)
@@ -31,7 +31,7 @@ Mentor: ________ | Presentation window (email): 3rd-7th Dec (tentative) | Final 
 - [x] Note EN/HI/WhatsApp (+ SLM optional); schema-validity rate not measured
 - [x] ASPECTS estimate (experimental label; score remains null)
 - [ ] Real ONNX models integrated; e2e demo pack (dummy ONNX tests pass; real weights pending)
-- [x] Test log + offline test; failure gallery pending because no anonymised real failures were supplied
+- [x] Test log + offline test; failure gallery is TEMPLATE ONLY, real anonymised failures pending; SLM valid-rate NOT MEASURED
 
 ## P3 - App / website / deploy / docs
 - [ ] FastAPI routes per contract

@@ -21,6 +21,8 @@ P2 is an offline research-prototype decision-support pipeline. It is not a medic
 ### `backend/app/pipeline/preprocess.py`
 **What/why:** Training ke same input tensor banata hai: 224x224, 3 channels, float32, ImageNet mean/std. CT uses brain 80/40, subdural 200/80, bone 2800/600 windows. MRI uses 1–99 percentile grayscale copied to 3 channels. **Input:** `Volume`. **Output:** `(Z,3,224,224)` tensor and warnings. **Example:** CT slice gets three different window channels. **Limit:** multidisease JPG preprocessing ka correct DICOM window verified nahi hai; warning is emitted.
 
+**Segmentation orientation note:** P1 preparation `ml/prepare_seg_data.py` NIfTI LAS ko `transpose(2,1,0)[:,::-1,:]` se axial view banata hai. P2 `backend/app/pipeline/dicom_io.py` DICOM ko mainly `ImagePositionPatient[2]`/`InstanceNumber` se sort karta hai aur `ImageOrientationPatient` se reorient nahi karta. Isliye DICOM orientation training LAS axial view se match karta hai ya nahi, code se establish nahi hota: **MISSING**. Segmentation ko `analyze()` mein integrate nahi kiya gaya.
+
 ### `backend/app/modules/base.py`
 **What/why:** ONNX Runtime adapter, sigmoid/softmax, study aggregation, model-card version, and registry metadata common code me rakhta hai. **Input:** `Volume` and model path. **Output:** `Finding[]`. **Example:** ICH logits use sigmoid; multidisease logits use softmax. **Limit:** real weights are not in git; missing model raises `MODEL_ERROR` instead of inventing a scan result.
 
@@ -29,6 +31,18 @@ P2 is an offline research-prototype decision-support pipeline. It is not a medic
 
 ### `backend/app/modules/registry.py` and `modules/__init__.py`
 **What/why:** Modules ko name se discover karta hai and availability/version summary deta hai. **Input:** models directory. **Output:** registry or health-style summary. **Example:** `ct_ich_cls: {available: false, version: unavailable}`. **Limit:** only the three P1-backed classification groups are wired; segmentation remains unavailable.
+
+### `backend/app/modules/ct_ich_seg.py`
+**What/why:** `ct_ich_seg` ka standalone ONNX adapter hai. **Input:** raw HU `(N,H,W)`; dedicated path teen windows, antialias bilinear 256 resize, 8-bit rounding, phir `/255` + ImageNet normalization exactly once karta hai. **Output:** ONNX `mask_logits` ko caller ke `native_size` par bilinear `align_corners=False` resize karke sigmoid threshold `0.80` se mask banata hai. **Status/warning:** `experimental/demo-only`; chhota ya khali mask bleed rule out ya urgency kam karne ke liye use nahi hoga. Missing model par `MODEL_ERROR`/unavailable status aata hai; fake mask ya volume nahi banata. Synthetic contract check `backend/tests/test_ct_ich_seg.py` me hai; ise real-model validation na samjhein.
+
+### `backend/benchmarks/benchmark_ct_ich_seg.py` and `ml/compare_seg_preprocessing.py`
+**What/why:** Pehla CLI 30 aur 200 slices ke liye preprocessing, `session.run`, aur postprocessing timing alag report karta hai. Optional full-pipeline timing alag hai aur output mein saaf likha jata hai ki `analyze()` mein segmentation excluded hai. Doosra same synthetic HU input par P1 source-cell preparation (windows, antialias bilinear 256, 8-bit rounding) ko unchanged P2 pipeline preprocessing se compare karke max/mean difference deta hai. **Limit:** real model, real patient data aur target-CPU timing pending hain; pipeline preprocessing change nahi kiya gaya.
+
+### Owner-reported segmentation evidence
+Owner ne local commits `852cb3d` (training fix) aur `ec9b3d3` (card) report kiye hain; ye commits is repository mein available nahi. Owner-reported run: 33/6/12 scans, 40 epochs, VAL-selected threshold `0.80`, VAL mean Dice `0.682`, TEST n=12 mean Dice `0.493`, mean volume error `51.71 cm3`; CT-108 ke bina n=11 Dice `0.538`, error `11.78 cm3`, aur CT-108 predicted `2.5` vs actual `493.4 cm3` (cause unknown). Random parity batches 1/2/5/30 reportedly pass; latency measure nahi hui. In values ko independently verified repo metrics na samjhein.
+
+### Future integration plan — not implemented in P2
+Registry/`analyze()` integration is intentionally not done. Future plan: a real segmentation mask plus complete `[dz, dy, dx]` spacing se `mask.sum() * dz * dy * dx / 1000` volume niklega; mask/spacing missing ho to volume `null` rahega. Segmentation ko urgency kam karne wala signal nahi banaya jayega: small/empty mask negative evidence nahi hogi, existing ICH classifier/urgency path unchanged rahega, aur result warning mein experimental/demo-only limitation dikhegi.
 
 ### `backend/app/pipeline/metrics.py`
 **What/why:** Numeric facts code se calculate karta hai. **Input:** optional boolean mask, spacing, findings. **Output:** bleed flag, subtype probabilities, slice range, volume. **Example:** 8 voxels at 2x2x2 mm = 0.064 cm3. **Limit:** no mask or unknown spacing means volume `None`; attention heatmaps are never used as masks.

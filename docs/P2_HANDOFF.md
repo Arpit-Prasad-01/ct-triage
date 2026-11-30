@@ -82,7 +82,17 @@ models/mri_tumor.cam.npy
 models/mri_tumor.model_card.json
 ```
 
-These files are git-ignored/not committed. The ONNX contract requires input `images` with `(N,3,224,224)` and outputs `logits` plus `features` for CAM. The current tests use tiny dummy ONNX models created inside pytest; real-model testing is still pending.
+The real ONNX/CAM weight files are git-ignored/not committed. The existing classification model-card JSON files are tracked; this was verified with `git ls-files models/*.model_card.json` at the P2 base. The ONNX contract requires input `images` with `(N,3,224,224)` and outputs `logits` plus `features` for CAM. The current tests use tiny dummy ONNX models created inside pytest; real-model testing is still pending.
+
+`backend/app/modules/ct_ich_seg.py` is a standalone segmentation adapter. It reports unavailable when `models/ct_ich_seg.onnx` is absent, converts raw HU with the P1 windows/antialias-256/uint8-rounding/training-normalization path exactly once, sends `(N,3,256,256)` to ONNX, resizes logits to caller-provided `native_size` with bilinear `align_corners=False`, and thresholds at `0.80`. Its status/result carries an `experimental/demo-only` warning: a small or empty mask must not rule out bleed or lower urgency. It does not calculate volume. The synthetic contract test is `backend/tests/test_ct_ich_seg.py`; the real checkpoint remains unavailable.
+
+For separate 30/200-slice preprocessing, `session.run`, and postprocessing timing, use `backend/benchmarks/benchmark_ct_ich_seg.py`. Its optional full-pipeline timing explicitly says segmentation is excluded because registry/`analyze()` integration is not implemented. For a full synthetic-HU comparison of P1 source-cell preparation against the unchanged P2 pipeline preprocessing, use `ml/compare_seg_preprocessing.py` with an operator-supplied NPY path.
+
+Owner-reported local commits `852cb3d` (training fix) and `ec9b3d3` (segmentation card) are not available in this repository. Owner-reported results are: 33/6/12 scans, 40 epochs, VAL-selected threshold `0.80`, VAL mean Dice `0.682`, TEST n=12 mean Dice `0.493`, mean volume error `51.71 cm3`; without CT-108 n=11 Dice `0.538`, error `11.78 cm3`; CT-108 predicted `2.5` versus actual `493.4 cm3`, cause unknown. Random-input parity batches 1/2/5/30 reportedly passed. Segmentation latency was not measured. These facts are owner-reported, not independently verified here.
+
+Future integration plan, not implemented: calculate volume only from a real mask and complete `[dz, dy, dx]` spacing using `mask.sum() * dz * dy * dx / 1000`; otherwise keep volume `null`. Do not let a small/empty segmentation mask reduce urgency; keep the ICH classifier/urgency path authoritative and expose the experimental warning.
+
+Orientation finding: P1 NIfTI preparation uses LAS axial conversion (`transpose(2,1,0)[:,::-1,:]`). P2 DICOM reading sorts by z position/InstanceNumber and does not use `ImageOrientationPatient` to reorient pixels. Whether DICOM orientation matches the training LAS axial view is **MISSING from code evidence**; no integration claim is made.
 
 ## Demo cases
 
