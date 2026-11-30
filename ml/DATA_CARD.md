@@ -40,6 +40,7 @@ Raw data is NOT in this repo (data/ is git-ignored). RSNA and CQ500 must never b
 
 ## 4. Brain Tumor MRI Dataset V5 (Mendeley, Hira et al. 2025)
 - DOI: 10.17632/zwr4ntf94j.5. Licence: CC BY 4.0 (confirmed on the page). Newer versions exist (v9).
+- MRI overlap (owner's saved test run): of 2414 test images, 1874 (77.6%) had a near-duplicate in Train (16x16 average hash, distance <= 10 of 256; loose threshold) and 1457 (60.4%) had an exact hash match (not the same as byte-identical; 276 files are byte-identical). Test accuracy 0.955 and macro AUC 0.996 are not evidence of performance on new data. Screening/demo only.
 - Size: 12,064 JPG, 512x512, T1 contrast-enhanced, 4 classes (glioma, meningioma, notumor, pituitary).
 - Authors' split: train 9,650 / test 2,414.
 - Problem found: 12,064 files have only 10,892 unique hashes; 276 of the 2,414 test files

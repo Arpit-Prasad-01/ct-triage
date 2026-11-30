@@ -16,7 +16,7 @@ Training fix commit `852cb3d` aur segmentation card commit `ec9b3d3` is branch m
 
 ICH classifier ke repo evidence mein `models/test_metrics.json` ka any-ICH AUC `0.9623`, sensitivity `0.9068`, specificity `0.8738` hai. CQ500 external max aggregation AUC `0.8819` hai, `0.90` target se neeche, aur specificity `0.1971` hai. ICH classifier thresholds is task mein change nahi kiye gaye.
 
-MRI tumor ke checked files `models/mri_tumor.model_card.json`, `models/test_metrics.json`, `models/cq500_metrics.json`, `models/multidisease_test_metrics.json`, `models/latency_table.json`, aur `ml/train_mri_tumor.py` hain. MRI internal/external metrics repo mein missing/null hain. Existing evidence mein 2,414 test files mein 276 byte-identical train duplicates documented hain; additional near-duplicate result **MISSING in repo** hai. MRI screening/demo only hai.
+MRI overlap (owner's saved test run): of 2414 test images, 1874 (77.6%) had a near-duplicate in Train (16x16 average hash, distance <= 10 of 256; loose threshold) and 1457 (60.4%) had an exact hash match (not the same as byte-identical; 276 files are byte-identical). Test accuracy 0.955 and macro AUC 0.996 are not evidence of performance on new data. Screening/demo only.
 
 Repo model cards mein recorded classifier parity values hain: ICH logits `4.29e-6`, features `1.48e-5`; ct_multidisease logits `2.47e-6`, features `1.17e-5`; MRI logits `1.91e-6`, features `1.43e-5`. Yeh real model files yahan available nahi, isliye target-machine rerun **MISSING** hai. Segmentation parity ke owner-reported batch results alag hain aur upar diye gaye hain.
 

@@ -22,7 +22,18 @@
   "no_tumor"
  ],
  "metrics": {
-  "internal": null,
+  "internal": {
+   "n_test": 2414,
+   "accuracy": 0.9552609776304888,
+   "macro_auc_ovr": 0.9956796126241365,
+   "leakage_check": {
+    "method": "16x16 average hash, near-duplicate = distance <= 10 of 256",
+    "n_test": 2414,
+    "exact_hash_match": 1457,
+    "near_duplicates": 1874,
+    "median_nearest_distance": 0.0
+   }
+  },
   "external_cq500": null
  },
  "int8": false,
@@ -32,6 +43,6 @@
   "logits": 1.9073486328125e-06,
   "features": 1.430511474609375e-05
  },
- "notes": "Screening/demo only. The MRI test data overlaps training data: 276 test files are byte-identical to training files, so reported test performance would be optimistic. No clinical validation claim.",
+ "notes": "Screening/demo only. The MRI test data overlaps training data: 276 test files are byte-identical to training files, so reported test performance would be optimistic. No clinical validation claim. MRI overlap (owner's saved test run): of 2414 test images, 1874 (77.6%) had a near-duplicate in Train (16x16 average hash, distance <= 10 of 256; loose threshold) and 1457 (60.4%) had an exact hash match (not the same as byte-identical; 276 files are byte-identical). Test accuracy 0.955 and macro AUC 0.996 are not evidence of performance on new data. Screening/demo only.",
  "latency_source_file": "models/latency_table.json"
 }

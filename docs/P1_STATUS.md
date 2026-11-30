@@ -18,7 +18,7 @@ Status is split between repository evidence and facts reported by the owner. Own
 | Segmentation claim | DONE | Owner-reported limitation: **EXPERIMENTAL / DEMO ONLY**. Small/empty mask bleed rule out ya urgency kam karne ke liye use nahi hoga. |
 | ICH classifier | DONE | `models/ct_ich_cls.model_card.json`, `ml/eval_external_cq500.py`; classifier thresholds unchanged. |
 | NeuroVision / CT multidisease model | DONE | `models/ct_multidisease.model_card.json`, `models/nv_resplit_manifest.json`; screening/demo limitation remains. |
-| MRI tumor model | DONE | `models/mri_tumor.model_card.json`, `ml/train_mri_tumor.py`; MRI metric evidence missing/null and overlap limitation remains. |
+| MRI tumor model | DONE | `models/mri_tumor.model_card.json`, `ml/train_mri_tumor.py`; heavy test/train overlap recorded in card; screening/demo only. |
 | CT tumor model | MISSING | No training/data/model evidence found in this repository scope. |
 | INT8 accuracy | PENDING | Accuracy was not checked in available repository evidence. |
 | Dementia/MS/PHE team decision | PENDING | No verified team confirmation found; no checklist tick claimed. |
