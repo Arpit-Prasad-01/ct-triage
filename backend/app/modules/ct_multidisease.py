@@ -9,3 +9,11 @@ class CTMultidiseaseModule(ONNXClassificationModule):
     status = "screening"
     use_registry_status = False
     task = "multiclass"
+
+    def _make_findings(self, study):
+        findings = super()._make_findings(study)
+        for finding in findings:
+            # "Normal" is a class score, not a finding and never a clearance.
+            if finding.id == "ct_normal":
+                finding.positive = False
+        return findings

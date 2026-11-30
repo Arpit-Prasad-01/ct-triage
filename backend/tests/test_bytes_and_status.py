@@ -17,3 +17,15 @@ def test_multidisease_never_uses_validated_status(tmp_path):
     module = CTMultidiseaseModule(tmp_path)
     findings = module._make_findings(np.asarray([0.9, 0.1, 0.1, 0.1, 0.1]))
     assert all(f.status == "screening" for f in findings)
+
+
+def test_normal_is_never_a_positive_finding(tmp_path):
+    import numpy as np
+    from app.modules.ct_multidisease import CTMultidiseaseModule
+
+    module = CTMultidiseaseModule(tmp_path)
+    for study in ([0.0, 0.0, 0.0, 0.9, 0.7], [0.0, 0.0, 0.0, 0.0, 0.99]):
+        findings = {f.id: f for f in module._make_findings(np.array(study))}
+        assert findings["ct_normal"].positive is False
+        assert findings["ct_normal"].probability == study[4]
+        assert findings["ct_fracture"].positive is (study[3] >= 0.5)
