@@ -27,3 +27,9 @@ from pathlib import Path
 PY
 git ls-files | grep -Ei '(^|/)(requirements[^/]*|pyproject\\.toml|setup\\.cfg|setup\\.py|environment\\.ya?ml|poetry\\.lock|uv\\.lock)$'
 ```
+
+## Update (30 Nov 2026)
+
+`requirements.txt` (runtime) and `ml/requirements.txt` (training, eval, export) were added in commit `4bf472f`, after the scan above. The scan result describes the repo state at that time.
+
+Versions in both files match the dev venv. `torchvision` and `scikit-learn` are not pinned because their versions were not recorded (training and eval ran on Kaggle). `pip install -r` was NOT RUN.
