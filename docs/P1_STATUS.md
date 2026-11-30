@@ -6,8 +6,8 @@ Status is split between repository evidence and facts reported by the owner. Own
 |---|---|---|
 | Segmentation data preparation | DONE | `ml/prepare_seg_data.py` ka code ready hai; real data execution yahan **NOT TESTED**. |
 | NeuroVision re-split safety and preparation | DONE | `ml/nv_resplit.py` ka code ready hai; real data execution yahan **NOT TESTED**. Windows symlink behavior bhi NOT TESTED hai. |
-| `ct_ich_seg` training/evaluation/export code | DONE | `ml/train_ich_seg.py`, `ml/eval_ich_seg.py`, `ml/export_ich_seg_onnx.py`; training fix owner ke local commit `852cb3d` mein reported hai, repo mein nahi. |
-| `ct_ich_seg` real model/card in this repo | MISSING | Owner ne local commits `852cb3d` (train fix) aur `ec9b3d3` (card) report kiye; yahan real checkpoint/card available nahi. `models/` mein card add nahi kiya. |
+| `ct_ich_seg` training/evaluation/export code | DONE | `ml/train_ich_seg.py`, `ml/eval_ich_seg.py`, `ml/export_ich_seg_onnx.py`; training fix commit `852cb3d`. |
+| `ct_ich_seg` model card | DONE | `models/ct_ich_seg.model_card.json` (commit `ec9b3d3`). Model weights are intentionally not in git. |
 | Segmentation split | OWNER-REPORTED | Train/VAL/TEST = 33/6/12 scans; 40 epochs. Source: owner-reported local run, repo mein independently verified nahi. |
 | Segmentation threshold | OWNER-REPORTED | Threshold `0.80`, VAL par selected; `0.2–0.8` grid ka upper edge. Source: owner-reported local run. |
 | Segmentation VAL result | OWNER-REPORTED | VAL mean Dice `0.682`; repo mein independently verified nahi. |
@@ -23,4 +23,4 @@ Status is split between repository evidence and facts reported by the owner. Own
 | INT8 accuracy | PENDING | Accuracy was not checked in available repository evidence. |
 | Dementia/MS/PHE team decision | PENDING | No verified team confirmation found; no checklist tick claimed. |
 
-No final segmentation model-card file is created in this patch. The owner-reported card commit `ec9b3d3` is outside this repository state.
+Segmentation metrics are recorded in `models/ct_ich_seg.model_card.json`. They come from the owner run and were not rerun for these docs.
