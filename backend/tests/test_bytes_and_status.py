@@ -41,3 +41,15 @@ def test_ich_uses_per_class_thresholds(tmp_path):
     assert all(f.positive for f in module._make_findings(limits))
     assert not any(f.positive for f in module._make_findings(limits - 0.001))
     assert CTMultidiseaseModule(tmp_path).class_thresholds == {}
+
+
+def test_registry_reuses_module_objects(tmp_path):
+    from app.modules.registry import build_registry
+
+    first = build_registry(tmp_path / "a")
+    second = build_registry(tmp_path / "a")
+    other = build_registry(tmp_path / "b")
+    assert all(first[name] is second[name] for name in first)
+    assert all(first[name] is not other[name] for name in first)
+    first.clear()
+    assert build_registry(tmp_path / "a")
