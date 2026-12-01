@@ -34,7 +34,7 @@ def test_dummy_ich_model_runs_sigmoid_and_max_aggregation(tmp_path):
     findings = module.predict(volume)
     assert findings[0].positive is True
     assert findings[2].positive is True
-    assert findings[0].status == "validated"
+    assert findings[0].status == "screening"
     assert module.version() == "dummy"
 
 

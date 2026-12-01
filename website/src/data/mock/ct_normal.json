@@ -19,7 +19,7 @@
       "compartment": "parenchyma",
       "probability": 0.02,
       "positive": false,
-      "status": "validated",
+      "status": "screening",
       "demo": true,
       "details": {
         "slice_range": null,
@@ -36,7 +36,7 @@
       "compartment": "extra_axial",
       "probability": 0.03,
       "positive": false,
-      "status": "validated",
+      "status": "screening",
       "demo": true,
       "details": {
         "slice_range": null,
@@ -53,7 +53,7 @@
       "compartment": "extra_axial",
       "probability": 0.03,
       "positive": false,
-      "status": "validated",
+      "status": "screening",
       "demo": true,
       "details": {
         "slice_range": null,
@@ -70,7 +70,7 @@
       "compartment": "extra_axial",
       "probability": 0.03,
       "positive": false,
-      "status": "validated",
+      "status": "screening",
       "demo": true,
       "details": {
         "slice_range": null,
@@ -87,7 +87,7 @@
       "compartment": "parenchyma",
       "probability": 0.03,
       "positive": false,
-      "status": "validated",
+      "status": "screening",
       "demo": true,
       "details": {
         "slice_range": null,
@@ -104,7 +104,7 @@
       "compartment": "ventricles",
       "probability": 0.03,
       "positive": false,
-      "status": "validated",
+      "status": "screening",
       "demo": true,
       "details": {
         "slice_range": null,
@@ -121,7 +121,7 @@
       "compartment": "parenchyma",
       "probability": 0.01,
       "positive": false,
-      "status": "screening",
+      "status": "demo-only",
       "demo": true,
       "details": {
         "slice_range": null,
