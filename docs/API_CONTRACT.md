@@ -58,7 +58,7 @@ class FindingModule(Protocol):
   "name_en": "Subdural hemorrhage", "name_hi": "सबड्यूरल हेमाटोमा",
   "modality": "CT", "compartment": "extra_axial",
   "probability": 0.91, "positive": true,
-  "status": "validated", "demo": false,
+  "status": "screening", "demo": false,
   "details": {"slice_range": [12, 21], "class": null, "extra": {}},
   "has_overlay": true
 }

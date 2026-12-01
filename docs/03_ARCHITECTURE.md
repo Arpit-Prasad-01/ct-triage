@@ -17,7 +17,7 @@ Upload (DICOM / zip / PNG / NIfTI)
    -> Store (SQLite + files)  -> API (FastAPI)               [P3]
    -> Streamlit clinician app + React website + PDF          [P3]
 ```
-Rule: **numbers code se, shabd SLM se.** SLM fail ho to template fallback.
+Rule: **numbers code se.** Note abhi hamesha template se banta hai (SLM_ENABLED=0, SLM real run NOT RUN). Optional local SLM sirf shabd likh sakta hai; fail ho to template fallback.
 
 ## Module idea (kaam divide karne ka tarika)
 Har bimari = ek plug-in module, same interface (`docs/API_CONTRACT.md` section 3). Weights `models/<group>.onnx` rakhte hi module real ho jata hai; tab tak **demo mode** (synthetic output, "demo-only" badge). Isse teeno log alag-alag kaam kar sakte hain aur app hamesha chalta rehta hai.
