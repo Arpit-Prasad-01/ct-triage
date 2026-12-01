@@ -15,7 +15,7 @@ Status is split between repository evidence and facts reported by the owner. Own
 | Segmentation TEST result | OWNER-REPORTED | TEST n=12: mean Dice `0.493`, mean volume error `51.71 cm3`; repo mein independently verified nahi. |
 | CT-108 secondary result | OWNER-REPORTED | CT-108 ke bina n=11: Dice `0.538`, error `11.78 cm3`; CT-108 predicted `2.5` vs actual `493.4 cm3`, reason unknown. |
 | ONNX parity | OWNER-REPORTED | Random input parity batch 1, 2, 5, 30 pass; input `256x256`; repo mein independently rerun nahi. |
-| Segmentation latency | PENDING | Owner ke mutabik measure nahi hui. |
+| Segmentation latency | MEASURED (P2, 2 Dec) | CQ500-CT-1, first 30 slices, CPU, 3 repeats, median: preprocess 163.7 ms + model run 1410.0 ms + postprocess 17.5 ms = ~1591 ms (sum computed by hand). 500 ms target MISSED for seg. 200 slices and full pipeline NOT RUN (seg not integrated in analyze()). |
 | Segmentation claim | DONE | Owner-reported limitation: **EXPERIMENTAL / DEMO ONLY**. Small/empty mask bleed rule out ya urgency kam karne ke liye use nahi hoga. |
 | ICH classifier | DONE | `models/ct_ich_cls.model_card.json`, `ml/eval_external_cq500.py`; classifier thresholds unchanged. |
 | NeuroVision / CT multidisease model | DONE | `models/ct_multidisease.model_card.json`, `models/nv_resplit_manifest.json`; screening/demo limitation remains. |
