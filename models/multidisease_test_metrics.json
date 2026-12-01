@@ -1,0 +1,87 @@
+{
+ "n": 750,
+ "accuracy": 0.988,
+ "accuracy_ci95": [
+  0.9786666666666667,
+  0.9946666666666667
+ ],
+ "per_class": {
+  "hemorrhage": {
+   "n_pos": 150,
+   "sensitivity": 1.0,
+   "specificity": 1.0,
+   "auc_ovr": 1.0
+  },
+  "ischemic_stroke": {
+   "n_pos": 150,
+   "sensitivity": 0.9466666666666667,
+   "specificity": 0.9983333333333333,
+   "auc_ovr": 0.9985666666666666
+  },
+  "hydrocephalus": {
+   "n_pos": 150,
+   "sensitivity": 1.0,
+   "specificity": 1.0,
+   "auc_ovr": 1.0
+  },
+  "skull_fracture": {
+   "n_pos": 150,
+   "sensitivity": 1.0,
+   "specificity": 1.0,
+   "auc_ovr": 0.9999999999999999
+  },
+  "normal": {
+   "n_pos": 150,
+   "sensitivity": 0.9933333333333333,
+   "specificity": 0.9866666666666667,
+   "auc_ovr": 0.9981555555555556
+  }
+ },
+ "macro_auc_ovr": 0.9993444444444444,
+ "confusion_matrix": {
+  "labels": [
+   "hemorrhage",
+   "ischemic_stroke",
+   "hydrocephalus",
+   "skull_fracture",
+   "normal"
+  ],
+  "rows_true_cols_pred": [
+   [
+    150,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    142,
+    0,
+    0,
+    8
+   ],
+   [
+    0,
+    0,
+    150,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    150,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    149
+   ]
+  ]
+ }
+}

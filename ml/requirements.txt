@@ -1,0 +1,7 @@
+-r ../requirements.txt
+# torch: tested with CPU build 2.15.0+cpu (--extra-index-url https://download.pytorch.org/whl/cpu)
+torch==2.15.0
+# versions below not recorded in the dev venv; training/eval ran on Kaggle
+torchvision
+scikit-learn
+onnx==1.23.2

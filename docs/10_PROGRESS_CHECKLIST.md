@@ -10,15 +10,15 @@ Mentor: ________ | Presentation window (email): 3rd-7th Dec (tentative) | Final 
 - [ ] Report prescribed-format file mili aur map hua
 
 ## P1 - ML
-- [ ] Data audit + data card + patient-wise splits
-- [ ] ICH classifier trained + val AUC
-- [ ] CQ500 external test
-- [ ] NeuroVision 5-class (infarct / hydrocephalus / fracture)
-- [ ] Segmentation (masks ya pseudo-masks) + Dice
-- [ ] CT tumor + MRI tumor
-- [ ] Bonus: dementia (demo-only), MS, PHE (ya "skipped")
-- [ ] ONNX + CAM + INT8 + latency table
-- [ ] model_cards me final numbers; registry status updated
+- [x] Data audit + data card + patient-wise splits (MRI split not fixed: 276 byte-identical test files in train; aHash<=10 near-duplicates 1874 of 2414)
+- [x] ICH classifier trained + val AUC (val mean 0.914; RSNA test any 0.962)
+- [x] CQ500 external test (any AUC 0.882, target 0.90 missed; 471 scans)
+- [x] NeuroVision 5-class (infarct / hydrocephalus / fracture) (own re-split; screening/demo only)
+- [x] Segmentation (masks ya pseudo-masks) + Dice (experimental/demo only; test mean Dice 0.493 on 12 scans, below 0.70 target; CT-108 almost fully missed)
+- [ ] CT tumor + MRI tumor (MRI trained, demo/screening only; CT tumor: NOT DONE, no data, IEEE needs subscription)
+- [ ] Bonus: dementia demo-only; MS and PHE skipped
+- [ ] ONNX + CAM + INT8 + latency table (ONNX + CAM done for 3 models; latency measured: FP32 ~29 ms per 30 slices on Core 5 210H, target 500 ms met; INT8 was slower and its accuracy is NOT checked, use FP32) (seg: ONNX exported, parity passed at batch 1, 2, 5, 30; seg latency not measured)
+- [ ] model_cards me final numbers; registry updated: 6 ICH classifier = screening, ct_ich_seg = demo-only
 
 ## P2 - Pipeline / safety / testing
 - [ ] DICOM read + anonymise + HU
@@ -48,4 +48,5 @@ Mentor: ________ | Presentation window (email): 3rd-7th Dec (tentative) | Final 
 - [ ] Acceptance checklist (`06_TESTING_VALIDATION.md` E)
 
 ## Last done (har session ke baad 2 line)
-- (date/time) - who - kya kiya - agla step
+- 29-11-2026 - P1 - data audit, ICH train + RSNA test + CQ500 external test, NeuroVision + MRI train, data card, eval scripts pushed - agla: INT8 + latency, segmentation decision
+- 29-11-2026 - P1 - note: MRI test has 276 duplicate files from train (optimistic); CT tumor data not accessible

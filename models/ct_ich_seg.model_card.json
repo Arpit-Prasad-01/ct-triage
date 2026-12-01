@@ -1,0 +1,175 @@
+{
+  "model_group": "ct_ich_seg",
+  "version": "0.1",
+  "trained_on": [
+    "seg_cq500_zenodo_8063221"
+  ],
+  "input": {
+    "size": [
+      256,
+      256
+    ],
+    "channels": 3,
+    "windows": [
+      "brain",
+      "subdural",
+      "bone"
+    ]
+  },
+  "classes": [
+    "hemorrhage"
+  ],
+  "metrics": {
+    "internal": {
+      "level": "scan",
+      "threshold_selected_on": "val",
+      "threshold": 0.8,
+      "val_threshold_scores": [
+        {
+          "threshold": 0.2,
+          "mean_dice": 0.6742529140618266
+        },
+        {
+          "threshold": 0.3,
+          "mean_dice": 0.6759775708554838
+        },
+        {
+          "threshold": 0.4,
+          "mean_dice": 0.6772159725414149
+        },
+        {
+          "threshold": 0.5,
+          "mean_dice": 0.6782374586418002
+        },
+        {
+          "threshold": 0.6,
+          "mean_dice": 0.6793018109913308
+        },
+        {
+          "threshold": 0.7,
+          "mean_dice": 0.6803238632405758
+        },
+        {
+          "threshold": 0.8,
+          "mean_dice": 0.6816502398203489
+        }
+      ],
+      "test_mean_dice": 0.4927844448526311,
+      "test_mean_volume_error_cm3": 51.71015409161587,
+      "test_scans": [
+        {
+          "scan_id": "CQ500-CT-35",
+          "dice": 0.16244239631336405,
+          "predicted_volume_cm3": 1.5137829456369394,
+          "target_volume_cm3": 0.3115286593819222,
+          "volume_error_cm3": 1.2022542862550172
+        },
+        {
+          "scan_id": "CQ500-CT-137",
+          "dice": 0.567968376262054,
+          "predicted_volume_cm3": 2.0130549523577845,
+          "target_volume_cm3": 2.823464528786377,
+          "volume_error_cm3": 0.8104095764285923
+        },
+        {
+          "scan_id": "CQ500-CT-113",
+          "dice": 0.695950531634115,
+          "predicted_volume_cm3": 6.426144476856281,
+          "target_volume_cm3": 4.59354584934788,
+          "volume_error_cm3": 1.8325986275084016
+        },
+        {
+          "scan_id": "CQ500-CT-485",
+          "dice": 0.7333896150524487,
+          "predicted_volume_cm3": 6.494723418368524,
+          "target_volume_cm3": 6.054508449354346,
+          "volume_error_cm3": 0.44021496901417834
+        },
+        {
+          "scan_id": "CQ500-CT-159",
+          "dice": 0.6036897179721985,
+          "predicted_volume_cm3": 10.210613650783742,
+          "target_volume_cm3": 6.870169338407299,
+          "volume_error_cm3": 3.3404443123764427
+        },
+        {
+          "scan_id": "CQ500-CT-40",
+          "dice": 0.5006170714266798,
+          "predicted_volume_cm3": 16.631430262628214,
+          "target_volume_cm3": 18.551839124260617,
+          "volume_error_cm3": 1.9204088616324029
+        },
+        {
+          "scan_id": "CQ500-CT-207",
+          "dice": 0.7594417918399967,
+          "predicted_volume_cm3": 18.74159429194082,
+          "target_volume_cm3": 19.381735617121368,
+          "volume_error_cm3": 0.6401413251805472
+        },
+        {
+          "scan_id": "CQ500-CT-489",
+          "dice": 0.6835077782873018,
+          "predicted_volume_cm3": 25.37343117723945,
+          "target_volume_cm3": 32.020499038398896,
+          "volume_error_cm3": 6.647067861159446
+        },
+        {
+          "scan_id": "CQ500-CT-65",
+          "dice": 0.46264266384280506,
+          "predicted_volume_cm3": 14.738780662770475,
+          "target_volume_cm3": 34.93994107146957,
+          "volume_error_cm3": 20.201160408699096
+        },
+        {
+          "scan_id": "CQ500-CT-479",
+          "dice": 0.6390808945540968,
+          "predicted_volume_cm3": 26.883906722862612,
+          "target_volume_cm3": 42.57882744621118,
+          "volume_error_cm3": 15.694920723348567
+        },
+        {
+          "scan_id": "CQ500-CT-210",
+          "dice": 0.10388117192672242,
+          "predicted_volume_cm3": 7.170548304321804,
+          "target_volume_cm3": 84.02058937531591,
+          "volume_error_cm3": 76.85004107099411
+        },
+        {
+          "scan_id": "CQ500-CT-108",
+          "dice": 0.0008013291197908938,
+          "predicted_volume_cm3": 2.4734622713848378,
+          "target_volume_cm3": 493.4156493481785,
+          "volume_error_cm3": 490.94218707679363
+        }
+      ],
+      "test_CT-108": null,
+      "zooms_assumption": "zoom axis order is not verified; volume uses only product(zooms) in mm^3 / 1000",
+      "summary": {
+        "test_all_n": 12,
+        "test_all_mean_dice": 0.4928,
+        "test_all_median_dice": 0.5858,
+        "test_all_mean_volume_error_cm3": 51.7102,
+        "test_all_median_volume_error_cm3": 2.6304,
+        "secondary_without_CT-108_n": 11,
+        "secondary_without_CT-108_mean_dice": 0.5375,
+        "secondary_without_CT-108_mean_volume_error_cm3": 11.78,
+        "CT-108": {
+          "scan_id": "CQ500-CT-108",
+          "dice": 0.0008013291197908938,
+          "predicted_volume_cm3": 2.4734622713848378,
+          "target_volume_cm3": 493.4156493481785,
+          "volume_error_cm3": 490.94218707679363
+        }
+      }
+    }
+  },
+  "int8": false,
+  "latency_ms_per_slice_cpu": null,
+  "date_trained": "2026-11-29",
+  "notes": "EXPERIMENTAL / DEMO ONLY. Research prototype, not clinically validated. Weak internal test result (scan-level split 33/6/12): mean Dice 0.493 on 12 test scans, versus 0.682 on 6 val scans. CT-108 was almost completely missed (predicted 2.5 cm3, actual 493.4 cm3); CT-210 was also badly under-estimated (7.2 vs 84.0 cm3). Cause not established. A small or empty mask must not be used to rule out a bleed, judge it as small, or lower urgency. Threshold 0.80 was selected on val and is the upper edge of the 0.2-0.8 grid; val mean Dice varied only 0.674-0.682 across the grid. No retuning after test. The test_CT-108 field is null due to a scan ID mismatch in the eval script; see metrics.summary and test_scans. ONNX parity on random inputs passed on laptop for batch 2 (script) and batch 1, 5, 30 (manual, max diff 4.58e-05). Zoom order is not verified; use only the zoom product for volume.",
+  "parity_max_abs_diff": {
+    "mask_logits": 2.47955322265625e-05
+  },
+  "parity_status": "passed",
+  "parity_error": null
+}
