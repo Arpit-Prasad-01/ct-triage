@@ -60,13 +60,22 @@ def _evaluate(expression: str, values: dict[str, object]) -> bool:
     return bool(disjunction()) if tokens else False
 
 
-def evaluate_urgency(findings: list[Finding], metrics: Metrics | dict, policy_path: Path) -> Urgency:
+def evaluate_urgency(
+    findings: list[Finding],
+    metrics: Metrics | dict,
+    policy_path: Path,
+    warnings: list[str] | None = None,
+) -> Urgency:
     policy = yaml.safe_load(Path(policy_path).read_text(encoding="utf-8"))
     metrics_dict = metrics if isinstance(metrics, dict) else metrics.model_dump()
     positive_ids = {finding.id for finding in findings if finding.positive}
     values = {finding_id: finding_id in positive_ids for finding_id in positive_ids}
     values.update({finding_id: finding_id in positive_ids for finding_id in {f.id for f in findings}})
     values["no_positive_findings"] = not positive_ids
+    values["multidisease_window_unverified"] = any(
+        "ct_multidisease" in warning and "window is not verified" in warning
+        for warning in (warnings or [])
+    )
     values["hemorrhage_volume_cm3"] = metrics_dict.get("estimated_volume_cm3") or 0.0
     values["hemorrhage_volume_cm3_large"] = float(policy.get("hemorrhage_volume_cm3_large", 30))
     labels = policy.get("labels", {})

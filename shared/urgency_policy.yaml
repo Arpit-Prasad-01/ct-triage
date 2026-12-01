@@ -11,11 +11,14 @@ rules:
   - level: URGENT
     when_any:
       - "ct_ich_any"
-      - "ct_infarct"
-      - "ct_fracture"
-      - "ct_hydrocephalus"
+      - "ct_infarct and not multidisease_window_unverified"
+      - "ct_fracture and not multidisease_window_unverified"
+      - "ct_hydrocephalus and not multidisease_window_unverified"
   - level: REVIEW
     when_any:
+      - "ct_infarct and multidisease_window_unverified"
+      - "ct_fracture and multidisease_window_unverified"
+      - "ct_hydrocephalus and multidisease_window_unverified"
       - "ct_tumor"
       - "ct_phe"
       - "mri_tumor and not no_tumor"

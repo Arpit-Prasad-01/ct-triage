@@ -49,6 +49,16 @@ Important current fields:
 - `note.generator` is always `template`; SLM output is only a bounded phrase-ID gate and is never used as note text. `SLM_ENABLED` defaults to `0` (off).
 - `warnings` must be shown in the UI.
 
+Urgency safety boundary for multidisease: `ct_infarct`, `ct_fracture`, and
+`ct_hydrocephalus` are `REVIEW` rather than `URGENT` when the existing warning
+`ct_multidisease: DICOM window is not verified` is present. The DICOM path is
+raw HU/255 while the model was trained on JPG grayscale/255, so this change
+does not guess or alter a window. ICH rules remain ahead of these branches:
+`ct_ich_any` remains `URGENT`, and its existing `CRITICAL` conditions remain
+unchanged. Without the warning, the existing multidisease urgency rules are
+unchanged. The warning is passed internally to `evaluate_urgency`; the API
+contract shape is unchanged.
+
 ## Error codes
 
 The input guard uses the contract codes: `NOT_DICOM`, `NOT_HEAD`, `UNSUPPORTED_MODALITY`, `TOO_FEW_SLICES`, `TOO_LARGE`, and `CORRUPT_FILE`. Model loading/inference failures use `MODEL_ERROR`. Error JSON is:
