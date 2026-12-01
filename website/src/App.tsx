@@ -3,6 +3,7 @@ import { DEMO_CASES, MOCK, analyzeFiles, runDemo } from './lib/api'
 import { useLang } from './lib/i18n'
 import { useTheme } from './lib/theme'
 import type { AnalysisResult } from './lib/types'
+import Hero from './components/Hero'
 import Disclaimer from './components/Disclaimer'
 import FindingCard from './components/FindingCard'
 import MetricsGrid from './components/MetricsGrid'
@@ -47,7 +48,8 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl space-y-6 px-6 py-8">
+      <Hero />
+      <main id="analyze" className="mx-auto max-w-5xl space-y-6 px-6 py-8">
         {MOCK && (
           <p className="rounded-lg border border-yellow-500/40 bg-yellow-500/10 px-4 py-2 text-sm text-yellow-200">
             Mock data: API connected nahi hai, ye illustrative output hai.
