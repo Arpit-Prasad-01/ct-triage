@@ -25,7 +25,7 @@ Mentor: ________ | Presentation window (email): 3rd-7th Dec (tentative) | Final 
 - [x] Preprocess (3 windows; ICH pipeline-vs-training compare done on 66 slices, input max abs diff ~0.028; multidisease DICOM-vs-JPG equivalence UNKNOWN; paired diff tool added, real paired data NOT RUN; raw HU/255 evidence documented)
 - [x] Input guard + tests
 - [x] Metrics (volume etc.; no mask/spacing means no guessed volume)
-- [x] Midline / mass effect (heuristic estimate only; label rule = at least 2 of 3 radiologists (reads.csv); 2-study smoke check: 1 negative correct, 1 positive missed (1.43 mm estimate vs 5.0 mm threshold), cause UNKNOWN; 491-study evaluation NOT RUN, DICOM not available)
+- [x] Midline / mass effect (midline heuristic estimate only; mass effect NOT BUILT, registry demo-only; label rule = at least 2 of 3 radiologists (reads.csv); 2-study smoke check: 1 negative correct, 1 positive missed (1.43 mm estimate vs 5.0 mm threshold), cause UNKNOWN; 491-study evaluation NOT RUN, DICOM not available)
 - [x] CAM explain / overlays (attention heatmap, not segmentation)
 - [x] Urgency policy (safe YAML parser; placeholder thresholds; multidisease findings (infarct, fracture, hydrocephalus) go to REVIEW with a window-unverified warning; 65 tests pass)
 - [x] Note EN/HI/WhatsApp (+ SLM optional); bounded phrase-ID gate + mocked unsafe-prose regressions done; real local-model gate rate NOT RUN
@@ -52,3 +52,4 @@ Mentor: ________ | Presentation window (email): 3rd-7th Dec (tentative) | Final 
 ## Last done (har session ke baad 2 line)
 - 29-11-2026 - P1 - data audit, ICH train + RSNA test + CQ500 external test, NeuroVision + MRI train, data card, eval scripts pushed - agla: INT8 + latency, segmentation decision
 - 29-11-2026 - P1 - note: MRI test has 276 duplicate files from train (optimistic); CT tumor data not accessible
+- 02-12-2026 - P2 - registry: ct_mass_effect, ct_tumor, ct_phe set demo-only (no trained model); docs fixed (example status screening, note is template-generated) - agla: seg orientation check, seg latency, P3 handoff
