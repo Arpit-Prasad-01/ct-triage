@@ -22,16 +22,16 @@ Mentor: ________ | Presentation window (email): 3rd-7th Dec (tentative) | Final 
 
 ## P2 - Pipeline / safety / testing
 - [x] DICOM read + anonymise + HU
-- [x] Preprocess (3 windows; multidisease DICOM-vs-JPG equivalence UNKNOWN; paired diff tool added, real paired data NOT RUN; raw HU/255 evidence documented)
+- [x] Preprocess (3 windows; ICH pipeline-vs-training compare done on 66 slices, input max abs diff ~0.028; multidisease DICOM-vs-JPG equivalence UNKNOWN; paired diff tool added, real paired data NOT RUN; raw HU/255 evidence documented)
 - [x] Input guard + tests
 - [x] Metrics (volume etc.; no mask/spacing means no guessed volume)
-- [x] Midline / mass effect (heuristic estimate only; CQ500 label format descriptor added; label schema/evaluation UNKNOWN/NOT RUN)
+- [x] Midline / mass effect (heuristic estimate only; label rule = at least 2 of 3 radiologists (reads.csv); 2-study smoke check: 1 negative correct, 1 positive missed (1.43 mm estimate vs 5.0 mm threshold), cause UNKNOWN; 491-study evaluation NOT RUN, DICOM not available)
 - [x] CAM explain / overlays (attention heatmap, not segmentation)
-- [x] Urgency policy (safe YAML parser; placeholder thresholds)
+- [x] Urgency policy (safe YAML parser; placeholder thresholds; multidisease findings (infarct, fracture, hydrocephalus) go to REVIEW with a window-unverified warning; 65 tests pass)
 - [x] Note EN/HI/WhatsApp (+ SLM optional); bounded phrase-ID gate + mocked unsafe-prose regressions done; real local-model gate rate NOT RUN
 - [x] ASPECTS estimate (experimental label; score remains null)
-- [ ] Real ONNX models integrated; e2e demo pack (dummy ONNX tests pass; real weights pending)
-- [x] Test log updated: 58 passed, 2 warnings; offline test done; failure gallery generator exists but real anonymised failures NOT RUN; local SLM gate rate NOT RUN
+- [ ] Real ONNX models integrated; e2e demo pack (dummy ONNX tests pass; real ICH ONNX smoke run on 2 CQ500 studies; full analyze() ~1.6-4.7 s per 30 slices; demo pack e2e NOT RUN, API not built yet)
+- [x] Test log updated: 65 passed, 2 warnings (repo root); failure gallery built from 3 real cases (ICH false positive, midline miss, multidisease window unverified), clinician review NOT DONE; offline test done; local SLM gate rate NOT RUN
 - [x] Docker offline static checklist executed; runtime egress/build verification UNKNOWN/NOT RUN
 - [ ] Segmentation orientation check (tool added; real DICOM+seg output NOT RUN; integration unchanged)
 
