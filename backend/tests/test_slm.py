@@ -1,4 +1,6 @@
 import json
+import socket
+import urllib.error
 from types import SimpleNamespace
 
 import pytest
@@ -102,6 +104,19 @@ def test_timeout_and_connection_reasons(monkeypatch):
     telemetry = {}
     generate_note(*args(), settings(), telemetry)
     assert telemetry["fallback_reason"] == "connection"
+
+    monkeypatch.setattr("app.pipeline.slm.urllib.request.urlopen", lambda *a, **k: (_ for _ in ()).throw(urllib.error.URLError(socket.timeout("simulated"))))
+    telemetry = {}
+    generate_note(*args(), settings(), telemetry)
+    assert telemetry["fallback_reason"] == "timeout"
+
+
+def test_http_error_reason_includes_status_code(monkeypatch):
+    error = urllib.error.HTTPError("http://local", 503, "service unavailable", {}, None)
+    monkeypatch.setattr("app.pipeline.slm.urllib.request.urlopen", lambda *a, **k: (_ for _ in ()).throw(error))
+    telemetry = {}
+    generate_note(*args(), settings(), telemetry)
+    assert telemetry["fallback_reason"] == "http_error_503"
 
 
 def test_offline_never_calls_network(monkeypatch):

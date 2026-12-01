@@ -31,7 +31,7 @@ Mentor: ________ | Presentation window (email): 3rd-7th Dec (tentative) | Final 
 - [x] Note EN/HI/WhatsApp (+ SLM optional); bounded phrase-ID gate + mocked unsafe-prose regressions done; real local-model gate rate NOT RUN
 - [x] ASPECTS estimate (experimental label; score remains null)
 - [ ] Real ONNX models integrated; e2e demo pack (dummy ONNX tests pass; real weights pending)
-- [x] Test log + offline test; failure gallery is TEMPLATE ONLY, real anonymised failures pending; SLM valid-rate NOT MEASURED
+- [x] Test log updated: 58 passed, 2 warnings; offline test done; failure gallery generator exists but real anonymised failures NOT RUN; local SLM gate rate NOT RUN
 
 ## P3 - App / website / deploy / docs
 - [ ] FastAPI routes per contract

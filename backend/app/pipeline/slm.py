@@ -72,7 +72,14 @@ def generate_note(findings, metrics: Metrics, urgency: Urgency, settings, teleme
         return template
     except TimeoutError:
         _set_reason(telemetry, "timeout")
-    except (urllib.error.URLError, ConnectionError, socket.timeout, OSError):
+    except urllib.error.HTTPError as exc:
+        _set_reason(telemetry, f"http_error_{exc.code}")
+    except urllib.error.URLError as exc:
+        if isinstance(exc.reason, (TimeoutError, socket.timeout)):
+            _set_reason(telemetry, "timeout")
+        else:
+            _set_reason(telemetry, "connection")
+    except (ConnectionError, socket.timeout, OSError):
         _set_reason(telemetry, "connection")
     except Exception:
         _set_reason(telemetry, "validator")

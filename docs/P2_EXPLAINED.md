@@ -63,7 +63,7 @@ Registry/`analyze()` integration is intentionally not done. Future plan: a real 
 **What/why:** ASPECTS ko honest placeholder rakhta hai. **Input:** volume. **Output:** `score=None`, `estimate - not validated`. **Limit:** no region-labelled ASPECTS model/data exists in P2.
 
 ### `backend/app/pipeline/orchestrator.py` and `pipeline/__init__.py`
-**What/why:** Public `analyze(files, modality="auto")` function complete flow ko connect karta hai. **Input:** paths, bytes, or file-like uploads. **Output:** contract-shaped `AnalysisResult`. **Example:** `analyze([upload], modality="MRI")`. **Limit:** real upload with missing weights gets warnings and no fabricated findings; built-in demo data is separate.
+**What/why:** Public `analyze(files, modality="auto")` function complete flow ko connect karta hai. Note output deterministic template se aata hai; `SLM_ENABLED` ka default `false` hai aur bounded SLM response note text me use nahi hota. **Input:** paths, bytes, or file-like uploads. **Output:** contract-shaped `AnalysisResult`. **Example:** `analyze([upload], modality="MRI")`. **Limit:** real upload with missing weights gets warnings and no fabricated findings; built-in demo data is separate.
 
 ### `backend/app/demo/synthetic.py`
 **What/why:** UI/API demos ke liye deterministic synthetic volumes banata hai. **Input:** five named demo cases. **Output:** `Volume(source="demo")`. **Limit:** synthetic cases are not patient scans and must never be used for accuracy claims.
@@ -80,6 +80,6 @@ Registry/`analyze()` integration is intentionally not done. Future plan: a real 
 ## P2 Task 7 status — benchmark/write-up/test-log/failure-gallery/checklist
 - **Benchmark:** PARTIAL. `backend/benchmarks/benchmark_ct_ich_seg.py` separates preprocessing, ONNX session, and postprocessing; full-pipeline output says segmentation excluded. Real target-CPU/model benchmark is NOT RUN.
 - **Write-up:** PARTIAL. This file and `docs/P2_HANDOFF.md` contain only owner-reported or actually-run numbers and label unknowns.
-- **Test log:** DONE for the sandbox run in `docs/P2_HANDOFF.md`; full suite result is `45 passed, 2 warnings` from the recorded command.
+- **Test log:** DONE for the sandbox run in `docs/P2_HANDOFF.md`; full suite result is `58 passed, 2 warnings` from the recorded command.
 - **Failure gallery:** NOT RUN; `docs/P2_FAILURE_GALLERY_TEMPLATE.md` remains a template and contains no patient data or failure rate.
 - **Checklist:** UPDATED in `docs/10_PROGRESS_CHECKLIST.md`; real-model, real-DICOM, SLM local-model rate, and CQ500 midline evaluation remain NOT RUN.

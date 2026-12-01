@@ -12,5 +12,5 @@ Use this file for future runs. Synthetic ONNX tests are not real-model validatio
 Real ct_ich_seg model testing: **PENDING / model unavailable in Git**.
 Real patient-data testing: **NOT TESTED**.
 Full-pipeline target-CPU timing: **PENDING**.
-SLM valid-JSON rate: **NOT MEASURED**.
+SLM bounded phrase-ID gate rate: **NOT RUN**; offline generation time: **NOT RUN**.
 Real failure-gallery review: **PENDING**.

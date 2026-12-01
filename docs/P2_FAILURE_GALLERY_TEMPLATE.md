@@ -11,4 +11,4 @@ This is a template only. No patient data, real model output, or fabricated failu
 | F-005 | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING |
 | F-006 | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING |
 
-Real anonymised failure gallery: **PENDING**. Do not add patient data or claim a failure rate from this template. SLM valid-JSON rate: **NOT MEASURED**.
+Real anonymised failure gallery: **PENDING**. Do not add patient data or claim a failure rate from this template. SLM bounded phrase-ID gate rate: **NOT RUN**; offline generation time: **NOT RUN**.
