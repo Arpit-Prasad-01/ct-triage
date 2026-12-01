@@ -3,7 +3,7 @@
   "project": "On-Device Emergency Head CT/MRI Triage (Team Tensor, Team-125)",
   "status_legend": {
     "validated": "Metrics measured on held-out data AND an external dataset (e.g. CQ500). Numbers are shown in the UI.",
-    "screening": "Model exists but data is small / single-source. Show with a 'screening-level' badge and honest limits.",
+    "screening": "Model exists but data is small / single-source, or the model was externally tested with low specificity. Show with a 'screening-level' badge and honest limits.",
     "demo-only": "Works for demonstration; not validated. Must be labelled 'demo-only' everywhere.",
     "experimental": "Heuristic / estimate with no validated data (e.g. ASPECTS). Must be labelled 'estimate'.",
     "not_covered": "Future scope. No open data verified. Shown in the explorer as 'not covered yet'."

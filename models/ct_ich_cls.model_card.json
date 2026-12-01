@@ -26,15 +26,36 @@
   "subdural"
  ],
  "metrics": {
-  "internal": null,
-  "external_cq500": null
+  "internal": {
+   "source_file": "models/test_metrics.json",
+   "level": "slice",
+   "n_test": 5285,
+   "any": {
+    "auc": 0.962305415368519,
+    "sensitivity": 0.906779661016949,
+    "specificity": 0.873801110550227,
+    "threshold": 0.39404296875
+   }
+  },
+  "external_cq500": {
+   "source_file": "models/cq500_metrics.json",
+   "aggregation": "max",
+   "n_scans": 471,
+   "any": {
+    "auc": 0.8819333802660343,
+    "sensitivity": 0.9898477157360406,
+    "specificity": 0.19708029197080293,
+    "threshold": 0.39404296875
+   }
+  }
  },
  "int8": false,
- "latency_ms_per_slice_cpu": null,
+ "latency_ms_per_slice_cpu": 0.97,
  "date_trained": "2026-11-29",
  "parity_max_abs_diff": {
   "logits": 4.291534423828125e-06,
   "features": 1.4781951904296875e-05
  },
- "notes": "Research prototype. Not clinically validated."
+ "notes": "Research prototype. Not clinically validated. CQ500 any-bleed AUC is below the 0.90 target and specificity is very low; many false alarms are expected. Internal metrics are slice-level.",
+ "latency_source_file": "models/latency_table.json"
 }
