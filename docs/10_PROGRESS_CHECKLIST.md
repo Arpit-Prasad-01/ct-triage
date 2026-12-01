@@ -22,16 +22,18 @@ Mentor: ________ | Presentation window (email): 3rd-7th Dec (tentative) | Final 
 
 ## P2 - Pipeline / safety / testing
 - [x] DICOM read + anonymise + HU
-- [x] Preprocess (3 windows; multidisease DICOM-vs-JPG training equivalence UNKNOWN; 3-scan visual check NOT RUN; current raw HU/255 evidence documented)
+- [x] Preprocess (3 windows; multidisease DICOM-vs-JPG equivalence UNKNOWN; paired diff tool added, real paired data NOT RUN; raw HU/255 evidence documented)
 - [x] Input guard + tests
 - [x] Metrics (volume etc.; no mask/spacing means no guessed volume)
-- [x] Midline / mass effect (heuristic estimate only; CQ500 label evaluation NOT RUN, label format not present in `models/cq500_metrics.json`)
+- [x] Midline / mass effect (heuristic estimate only; CQ500 label format descriptor added; label schema/evaluation UNKNOWN/NOT RUN)
 - [x] CAM explain / overlays (attention heatmap, not segmentation)
 - [x] Urgency policy (safe YAML parser; placeholder thresholds)
 - [x] Note EN/HI/WhatsApp (+ SLM optional); bounded phrase-ID gate + mocked unsafe-prose regressions done; real local-model gate rate NOT RUN
 - [x] ASPECTS estimate (experimental label; score remains null)
 - [ ] Real ONNX models integrated; e2e demo pack (dummy ONNX tests pass; real weights pending)
 - [x] Test log updated: 58 passed, 2 warnings; offline test done; failure gallery generator exists but real anonymised failures NOT RUN; local SLM gate rate NOT RUN
+- [x] Docker offline static checklist executed; runtime egress/build verification UNKNOWN/NOT RUN
+- [ ] Segmentation orientation check (tool added; real DICOM+seg output NOT RUN; integration unchanged)
 
 ## P3 - App / website / deploy / docs
 - [ ] FastAPI routes per contract

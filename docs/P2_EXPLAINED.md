@@ -80,6 +80,7 @@ Registry/`analyze()` integration is intentionally not done. Future plan: a real 
 ## P2 Task 7 status — benchmark/write-up/test-log/failure-gallery/checklist
 - **Benchmark:** PARTIAL. `backend/benchmarks/benchmark_ct_ich_seg.py` separates preprocessing, ONNX session, and postprocessing; full-pipeline output says segmentation excluded. Real target-CPU/model benchmark is NOT RUN.
 - **Write-up:** PARTIAL. This file and `docs/P2_HANDOFF.md` contain only owner-reported or actually-run numbers and label unknowns.
-- **Test log:** DONE for the sandbox run in `docs/P2_HANDOFF.md`; full suite result is `58 passed, 2 warnings` from the recorded command.
+- **Test log:** DONE for the sandbox run in `docs/P2_HANDOFF.md`; full suite result is `60 passed, 2 warnings` from the recorded command.
+- **v7 evidence tools:** DONE for compile/help/static checks; real paired DICOM/JPG comparison, real orientation validation, and CQ500 label evaluation are NOT RUN/UNKNOWN. Docker runtime isolation is UNKNOWN.
 - **Failure gallery:** NOT RUN; `docs/P2_FAILURE_GALLERY_TEMPLATE.md` remains a template and contains no patient data or failure rate.
 - **Checklist:** UPDATED in `docs/10_PROGRESS_CHECKLIST.md`; real-model, real-DICOM, SLM local-model rate, and CQ500 midline evaluation remain NOT RUN.
