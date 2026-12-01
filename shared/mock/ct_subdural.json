@@ -174,7 +174,7 @@
       "compartment": "midline",
       "probability": 0.82,
       "positive": true,
-      "status": "screening",
+      "status": "demo-only",
       "demo": true,
       "details": {
         "slice_range": [
@@ -245,7 +245,7 @@
       "compartment": "parenchyma",
       "probability": 0.04,
       "positive": false,
-      "status": "screening",
+      "status": "demo-only",
       "demo": true,
       "details": {
         "slice_range": null,
