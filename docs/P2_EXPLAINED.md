@@ -57,7 +57,7 @@ Registry/`analyze()` integration is intentionally not done. Future plan: a real 
 **What/why:** YAML policy ko safe parser se first-match order me evaluate karta hai; Python `eval()` use nahi hota. **Input:** findings, metrics, policy path. **Output:** `Urgency`. **Example:** bleed + shift => CRITICAL. **Limit:** policy thresholds are placeholders and need clinician/mentor review.
 
 ### `backend/app/pipeline/report.py` and `slm.py`
-**What/why:** Pehle deterministic English/Hindi/WhatsApp template note banata hai. Optional local Ollama JSON ko schema/length/numeric-preservation checks ke baad hi accept karta hai. **Input:** findings, metrics, urgency, settings. **Output:** `Note`; invalid/unavailable SLM => template fallback. **Limit:** valid-rate target is not measured yet; no external SLM call is made with `OFFLINE=1`.
+**What/why:** User-facing EN/HI/WhatsApp text, findings, numbers, urgency, and disclaimer remain deterministic code/template output. Optional local Ollama is only a bounded gate: it may return JSON `phrase_ids` from a fixed allowlist; free-form clinical text is never accepted. Extra keys, prose, whitespace text, invented numbers, diagnosis/approval/operation/review claims, Hindi claims, and phrase-ID duplicates are rejected. Timeout `SLM_TIMEOUT_SECONDS` is configurable. Mocked regressions cover all supplied unsafe examples. **Limit:** real local-model gate rate is NOT RUN; offline measurement reports fallback reasons but generation time is NOT RUN offline.
 
 ### `backend/app/pipeline/aspects.py`
 **What/why:** ASPECTS ko honest placeholder rakhta hai. **Input:** volume. **Output:** `score=None`, `estimate - not validated`. **Limit:** no region-labelled ASPECTS model/data exists in P2.
@@ -76,3 +76,10 @@ Registry/`analyze()` integration is intentionally not done. Future plan: a real 
 1. **Model file missing ho to kya hota hai?** `available()` false hota hai; real upload par warning aati hai and fake probability/urgency/note nahi banti. Built-in synthetic demo ko real validation nahi maana jata.
 2. **CAM heatmap ko volume ke liye use kyu nahi karte?** CAM model attention hai, pixel-accurate lesion mask nahi. Volume sirf a real segmentation mask plus known spacing se calculate hota hai.
 3. **Offline safety kaise prove hoti hai?** SLM path `OFFLINE=1` par template fallback karta hai; tests `urlopen` ko fail-fast monkeypatch karte hain. Pipeline me upload inference local ONNX Runtime par hota hai.
+
+## P2 Task 7 status — benchmark/write-up/test-log/failure-gallery/checklist
+- **Benchmark:** PARTIAL. `backend/benchmarks/benchmark_ct_ich_seg.py` separates preprocessing, ONNX session, and postprocessing; full-pipeline output says segmentation excluded. Real target-CPU/model benchmark is NOT RUN.
+- **Write-up:** PARTIAL. This file and `docs/P2_HANDOFF.md` contain only owner-reported or actually-run numbers and label unknowns.
+- **Test log:** DONE for the sandbox run in `docs/P2_HANDOFF.md`; full suite result is `45 passed, 2 warnings` from the recorded command.
+- **Failure gallery:** NOT RUN; `docs/P2_FAILURE_GALLERY_TEMPLATE.md` remains a template and contains no patient data or failure rate.
+- **Checklist:** UPDATED in `docs/10_PROGRESS_CHECKLIST.md`; real-model, real-DICOM, SLM local-model rate, and CQ500 midline evaluation remain NOT RUN.

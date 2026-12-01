@@ -22,13 +22,13 @@ Mentor: ________ | Presentation window (email): 3rd-7th Dec (tentative) | Final 
 
 ## P2 - Pipeline / safety / testing
 - [x] DICOM read + anonymise + HU
-- [x] Preprocess (3 windows; multidisease DICOM window remains unverified)
+- [x] Preprocess (3 windows; multidisease DICOM-vs-JPG training equivalence UNKNOWN; 3-scan visual check NOT RUN; current raw HU/255 evidence documented)
 - [x] Input guard + tests
 - [x] Metrics (volume etc.; no mask/spacing means no guessed volume)
-- [x] Midline / mass effect (heuristic estimate only)
+- [x] Midline / mass effect (heuristic estimate only; CQ500 label evaluation NOT RUN, label format not present in `models/cq500_metrics.json`)
 - [x] CAM explain / overlays (attention heatmap, not segmentation)
 - [x] Urgency policy (safe YAML parser; placeholder thresholds)
-- [x] Note EN/HI/WhatsApp (+ SLM optional); schema-validity rate not measured
+- [x] Note EN/HI/WhatsApp (+ SLM optional); bounded phrase-ID gate + mocked unsafe-prose regressions done; real local-model gate rate NOT RUN
 - [x] ASPECTS estimate (experimental label; score remains null)
 - [ ] Real ONNX models integrated; e2e demo pack (dummy ONNX tests pass; real weights pending)
 - [x] Test log + offline test; failure gallery is TEMPLATE ONLY, real anonymised failures pending; SLM valid-rate NOT MEASURED

@@ -61,7 +61,7 @@ The input guard uses the contract codes: `NOT_DICOM`, `NOT_HEAD`, `UNSUPPORTED_M
 
 - `DEMO_MODE=auto|on|off` (P2 does not turn missing real-upload weights into fake results)
 - `OFFLINE=1` disables the optional SLM network path
-- `SLM_ENABLED=0|1`, `SLM_MODEL=qwen2.5:3b`, `OLLAMA_HOST=http://127.0.0.1:11434`
+- `SLM_ENABLED=0|1`, `SLM_MODEL=qwen2.5:3b`, `OLLAMA_HOST=http://127.0.0.1:11434`, `SLM_TIMEOUT_SECONDS=5`
 - `DATA_DIR=./data_store`, `MODELS_DIR=./models`, `SHARED_DIR=...`
 - `AGG=max|topk_mean` (ICH adapter is fixed to required `max`)
 - `MAX_UPLOAD_MB`, `MIN_CT_SLICES`, `MIDLINE_THRESHOLD_MM`
@@ -104,7 +104,7 @@ DICOM sorting/HU conversion, ZIP/image/NIfTI reading, metadata privacy filtering
 
 ## What is pending or not claimed
 
-Real P1 ONNX/CAM files are absent, so real-model inference is pending. `ct_ich_seg` is unavailable and volume is not produced. Multidisease DICOM window equivalence is explicitly unverified. MRI tumor is screening/demo only according to P1 status. Midline is a non-validated heuristic. ASPECTS is not validated. The SLM valid-JSON rate is not measured. A real failure gallery is pending because no anonymised real cases were supplied. Full pipeline latency must be measured on the target CPU; model-only P1 latency must not be reused as full-pipeline latency.
+Real P1 ONNX/CAM files are absent, so real-model inference is pending. `ct_ich_seg` is unavailable and volume is not produced. Multidisease DICOM-vs-training input-domain equivalence is explicitly UNKNOWN: current DICOM path uses raw HU/255 without a window, so 40 HU -> 0.156863 and 70 HU -> 0.274510 before normalization, while training source is JPG grayscale/255. Behavior was not changed; owner must choose to keep it unverified or skip DICOM for this module. MRI tumor is screening/demo only according to P1 status. Midline is a non-validated heuristic. ASPECTS is not validated. Strict bounded-SLM mocked tests passed; free-form prose is never accepted and final text remains template-generated. Real local-model bounded-gate rate is NOT RUN. `backend/scripts/measure_slm.py` reports timeout/connection/bad_json/schema/validator reasons; offline generation time is NOT RUN. A real failure gallery is pending because no anonymised real cases were supplied. Full pipeline latency must be measured on the target CPU; model-only P1 latency must not be reused as full-pipeline latency.
 
 ## Current test log
 
