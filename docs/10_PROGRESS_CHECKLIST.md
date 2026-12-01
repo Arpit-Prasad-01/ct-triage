@@ -18,7 +18,7 @@ Mentor: ________ | Presentation window (email): 3rd-7th Dec (tentative) | Final 
 - [ ] CT tumor + MRI tumor (MRI trained, demo/screening only; CT tumor: no data, IEEE needs subscription)
 - [ ] Bonus: dementia (demo-only), MS, PHE (ya "skipped")
 - [ ] ONNX + CAM + INT8 + latency table (ONNX + CAM done for 3 models; latency measured: FP32 ~29 ms per 30 slices on Core 5 210H, target 500 ms met; INT8 was slower and its accuracy is NOT checked, use FP32)
-- [ ] model_cards me final numbers; registry status updated
+- [ ] model_cards me final numbers (P1, NOT CHECKED); registry status updated (done by P2: 6 ICH findings screening, ct_ich_seg demo-only)
 
 ## P2 - Pipeline / safety / testing
 - [x] DICOM read + anonymise + HU
