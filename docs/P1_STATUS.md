@@ -36,7 +36,7 @@ Segmentation metrics are recorded in `models/ct_ich_seg.model_card.json`. They c
 - All model outputs contained finite values.
 - NeuroVision EDA completed using 6500 images.
 - Three EDA graphs generated in docs/eda.
-- RSNA, MRI and Seg-CQ500 EDA: NOT RUN.
+- RSNA EDA completed (class counts and split sizes). MRI and Seg-CQ500 EDA: NOT RUN.
 - INT8 accuracy: NOT VALIDATED.
 - No retraining performed.
 

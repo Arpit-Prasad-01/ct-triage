@@ -69,7 +69,7 @@ Latency evidence is separate from accuracy: FP32 `ct_multidisease` model-only me
 ## D) UNKNOWN / NOT RUN
 
 - Raw RSNA, CQ500, TBI-HemoCT, NeuroVision, MRI, and Seg-CQ500 data are not in the repository.
-- NeuroVision EDA generated successfully. RSNA, MRI and Seg-CQ500 EDA remain NOT RUN.
+- NeuroVision and RSNA EDA generated. MRI and Seg-CQ500 EDA remain NOT RUN.
 - No CT tumor training or evaluation was run; IEEE DataPort was not accessed.
 - INT8 accuracy/parity against FP32 was not evaluated. INT8 timing used random calibration only.
 - Segmentation real-data preparation, training, and evaluation were not independently rerun from this checkout.
@@ -94,7 +94,7 @@ Latency evidence is separate from accuracy: FP32 `ct_multidisease` model-only me
 - All model outputs contained finite values.
 - NeuroVision EDA completed using 6500 images.
 - Three EDA graphs generated in docs/eda.
-- RSNA, MRI and Seg-CQ500 EDA: NOT RUN.
+- RSNA EDA completed (class counts and split sizes). MRI and Seg-CQ500 EDA: NOT RUN.
 - INT8 accuracy: NOT VALIDATED.
 - No retraining performed.
 
