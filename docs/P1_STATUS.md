@@ -27,3 +27,36 @@ Status is split between repository evidence and facts reported by the owner. Own
 | PHE | SKIPPED | |
 
 Segmentation metrics are recorded in `models/ct_ich_seg.model_card.json`. They come from the owner run and were not rerun for these docs. The card's 0.4927844448526311 test mean Dice is treated as owner-reported evidence, not independently reproduced here.
+
+
+## Final local verification - 5 December 2026
+
+- ONNX model loading: 7 PASS, 0 FAIL.
+- Synthetic-input inference: 7 PASS, 0 FAIL.
+- All model outputs contained finite values.
+- NeuroVision EDA completed using 6500 images.
+- Three EDA graphs generated in docs/eda.
+- RSNA, MRI and Seg-CQ500 EDA: NOT RUN.
+- INT8 accuracy: NOT VALIDATED.
+- No retraining performed.
+
+### CPU inference benchmark
+
+| Model | Median latency (ms) |
+|---|---:|
+| ICH FP32 | 2.09 |
+| ICH INT8 | 1.54 |
+| Segmentation FP32 | 48.91 |
+| Multidisease FP32 | 2.49 |
+| Multidisease INT8 | 2.59 |
+| MRI FP32 | 2.68 |
+| MRI INT8 | 2.77 |
+
+Benchmark: single synthetic image, one warm-up,
+five timed runs, CPUExecutionProvider.
+
+These results verify runtime functionality only,
+not clinical accuracy or full-study latency.
+
+Previously recorded accuracy metrics and limitations
+remain unchanged.

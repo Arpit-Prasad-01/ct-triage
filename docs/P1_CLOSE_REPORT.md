@@ -69,7 +69,7 @@ Latency evidence is separate from accuracy: FP32 `ct_multidisease` model-only me
 ## D) UNKNOWN / NOT RUN
 
 - Raw RSNA, CQ500, TBI-HemoCT, NeuroVision, MRI, and Seg-CQ500 data are not in the repository.
-- EDA PNGs were not generated because no source data was available locally.
+- NeuroVision EDA generated successfully. RSNA, MRI and Seg-CQ500 EDA remain NOT RUN.
 - No CT tumor training or evaluation was run; IEEE DataPort was not accessed.
 - INT8 accuracy/parity against FP32 was not evaluated. INT8 timing used random calibration only.
 - Segmentation real-data preparation, training, and evaluation were not independently rerun from this checkout.
@@ -85,3 +85,36 @@ Latency evidence is separate from accuracy: FP32 `ct_multidisease` model-only me
 2. Should the P2 first-30-slice segmentation timing be added to the segmentation card with a clearly different scope from model-only latency?
 3. Is the final registry policy to retain un-used candidate datasets on findings, or should findings list only datasets actually used by the current model?
 4. If CT tumor is revisited, which licensed dataset and access approval should be the source of truth?
+
+
+## Final local verification - 5 December 2026
+
+- ONNX model loading: 7 PASS, 0 FAIL.
+- Synthetic-input inference: 7 PASS, 0 FAIL.
+- All model outputs contained finite values.
+- NeuroVision EDA completed using 6500 images.
+- Three EDA graphs generated in docs/eda.
+- RSNA, MRI and Seg-CQ500 EDA: NOT RUN.
+- INT8 accuracy: NOT VALIDATED.
+- No retraining performed.
+
+### CPU inference benchmark
+
+| Model | Median latency (ms) |
+|---|---:|
+| ICH FP32 | 2.09 |
+| ICH INT8 | 1.54 |
+| Segmentation FP32 | 48.91 |
+| Multidisease FP32 | 2.49 |
+| Multidisease INT8 | 2.59 |
+| MRI FP32 | 2.68 |
+| MRI INT8 | 2.77 |
+
+Benchmark: single synthetic image, one warm-up,
+five timed runs, CPUExecutionProvider.
+
+These results verify runtime functionality only,
+not clinical accuracy or full-study latency.
+
+Previously recorded accuracy metrics and limitations
+remain unchanged.
