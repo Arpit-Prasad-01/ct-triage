@@ -20,10 +20,10 @@ Status is split between repository evidence and facts reported by the owner. Own
 | ICH classifier | DONE | `models/ct_ich_cls.model_card.json`, `ml/eval_external_cq500.py`; classifier thresholds unchanged. |
 | NeuroVision / CT multidisease model | DONE | `models/ct_multidisease.model_card.json`, `models/nv_resplit_manifest.json`; screening/demo limitation remains. |
 | MRI tumor model | DONE | `models/mri_tumor.model_card.json`, `ml/train_mri_tumor.py`; heavy test/train overlap recorded in card; screening/demo only. |
-| CT tumor model | NOT DONE | No training/data/model evidence found in this repository scope. |
-| INT8 accuracy | PENDING | Accuracy was not checked in available repository evidence. |
+| CT tumor model | SKIPPED (NO DATA) | IEEE DataPort was not accessed; no training/data/model evidence exists in this repository scope. |
+| INT8 | NOT USED FOR REPORTED RESULTS | Model cards set `int8: false`. The latency table contains INT8 timing from random calibration only; INT8 accuracy was not checked. Reported results use FP32. |
 | Dementia | DEMO-ONLY | |
 | MS | SKIPPED | |
 | PHE | SKIPPED | |
 
-Segmentation metrics are recorded in `models/ct_ich_seg.model_card.json`. They come from the owner run and were not rerun for these docs.
+Segmentation metrics are recorded in `models/ct_ich_seg.model_card.json`. They come from the owner run and were not rerun for these docs. The card's 0.4927844448526311 test mean Dice is treated as owner-reported evidence, not independently reproduced here.

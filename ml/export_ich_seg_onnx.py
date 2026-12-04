@@ -78,7 +78,7 @@ def export(checkpoint_path: str | Path, out_dir: str | Path, input_size: int = 2
     card = {
         "model_group": "ct_ich_seg",
         "version": "0.1",
-        "trained_on": ["cq500_seg_private"],
+        "trained_on": ["seg_cq500_zenodo_8063221"],
         "input": {"size": [input_size, input_size], "channels": 3, "windows": ["brain", "subdural", "bone"]},
         "classes": ["hemorrhage"],
         "metrics": metrics,

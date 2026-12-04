@@ -31,12 +31,13 @@ Presentation me bolo: **"compartment-wise coverage"**.
 | | INSTANCE 2022 | 100 train + 30 val volumes | Register + signed doc | Amber |
 | Infarct / hydrocephalus / fracture | NeuroVision-CT (Mendeley) | 5 classes, ~1,000 images per class, one hospital, 2D | CC BY 4.0 | Amber |
 | Infarct masks | CPAISD (112 NCCT), APIS (96), ISLES'24 (149, 99 GB) | masks | CPAISD licence verify; APIS registration; ISLES CC BY-NC-SA | Amber |
-| CT tumor | IEEE DataPort brain CT (4 classes, 4,200 imgs) | source hospital stated nahi | CC BY 4.0; login (verify) | Amber |
+| CT tumor | IEEE DataPort brain CT (4 classes, 4,200 imgs) | **Skipped (no data): not accessed** | CC BY 4.0; login (verify) | Red |
 | Edema around bleed | PHE-SICH-CT-IDS (Figshare) | 120 scans, ~3,511 slices | non-commercial | Amber |
 | MRI tumor | Mendeley Brain Tumor MRI v5 | 12,064 images, 4 classes, T1c | CC BY 4.0 | Amber |
 | MRI tumor masks | BRISC 2025 | 6,000 images, 4,793 masks | repo par licence check | Amber |
 | MRI dementia | Mendeley Alzheimer MRI Preprocessed | 6,400 images, 128x128, imbalanced, source unnamed | CC BY 4.0; **demo-only** | Red |
-| MRI MS | MSLesSeg | 75 patients T1/T2/FLAIR NIfTI | data licence agreement | Amber |
+| MRI MS | MSLesSeg | 75 patients T1/T2/FLAIR NIfTI, lesion masks | data licence agreement | Amber |
+| Segmentation masks | Seg-CQ500 (Zenodo 8063221) | 51 CQ500 CT scans with 3D masks; working split 33/6/12 | CC BY 4.0 | Amber |
 | ASPECTS | koi region-labelled dataset verify nahi | - | **experimental** | Red |
 | Vessels, abscess, atrophy | koi verified open CT data nahi | - | future scope | Red |
 
@@ -47,6 +48,7 @@ Presentation me bolo: **"compartment-wise coverage"**.
 4. Segmentation ke liye RSNA me masks nahi; mask datasets ya BHX-box **pseudo-masks** (clearly "pseudo-labels") + chhote asli-mask test set par Dice.
 5. RSNA/CQ500 repo ya hosted demo me daalna mat. Demo ke liye CC BY wale ya synthetic data.
 6. Jo approval wale datasets (CT-ICH, INSTANCE, APIS, MSLesSeg) aaj hi request karo; nahi mile to unke bina aage badho.
+7. TBI-HemoCT is retained as a candidate dataset but is not used in the current repository training/evaluation evidence.
 
 ## E. Demo data policy
 - Hosted demo: synthetic cases (`backend/app/demo/synthetic.py`, "NOT real patient data" label) + CC BY dataset ke chhote samples (attribution ke saath).
