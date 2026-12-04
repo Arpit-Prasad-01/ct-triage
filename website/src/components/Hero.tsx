@@ -1,23 +1,22 @@
-import BrainCanvas from './BrainCanvas'
+import { Link } from 'react-router-dom'
+import LazyBrainCanvas from './LazyBrainCanvas'
+import { useLang } from '../lib/i18n'
 
 export default function Hero() {
-  return (
-    <section className="relative h-[70vh] min-h-[420px] w-full overflow-hidden border-b border-blue-500/20">
-      <div className="absolute inset-0">
-        <BrainCanvas />
+  const { t } = useLang()
+  return <section className="hero-section orbital-hero" aria-labelledby="hero-title">
+    <div className="orbital-backdrop" aria-hidden="true" />
+    <div className="wrap orbital-grid">
+      <div className="orbital-copy">
+        <p className="eyebrow"><span className="eyebrow-dot" />CT-TRIAGE / RESEARCH PROTOTYPE</p>
+        <h1 id="hero-title">{t('home.hero.titleFirst')}<br /><em>{t('home.hero.titleSecond')}</em></h1>
+        <p className="hero-lede">{t('home.hero.sub')}</p>
+        <div className="hero-actions"><Link to="/analyze" className="btn btn-primary">{t('home.hero.cta1')} <span>↗</span></Link><Link to="/explorer" className="btn">{t('home.hero.cta2')} <span>→</span></Link></div>
+        <div className="orbital-half-card"><div className="half-brain-art" aria-hidden="true"><i /><i /><i /></div><div><span className="eyebrow">CALL A PROTOTYPE</span><p>{t('home.hero.disclaimer')}</p></div></div>
       </div>
-      <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-5xl flex-col justify-center px-6">
-        <p className="text-sm uppercase tracking-widest text-blue-300/80">Team Tensor, GLA University</p>
-        <h2 className="mt-3 text-5xl font-semibold leading-tight md:text-7xl">
-          Head CT triage,<br />explained.
-        </h2>
-        <p className="mt-4 max-w-md text-blue-200/80">
-          Offline, explainable decision-support research prototype. Not a medical device.
-        </p>
-        <a href="#analyze" className="pointer-events-auto mt-6 w-fit rounded-full bg-blue-500 px-6 py-2 text-sm font-medium text-white hover:bg-blue-400">
-          Try the demo
-        </a>
-      </div>
-    </section>
-  )
+      <div className="orbital-figure-main"><LazyBrainCanvas /></div>
+      <div className="orbital-side-note"><div className="quiet-brain-overlay"><LazyBrainCanvas pointCloud={false} /></div><span className="mini-split-brain" aria-hidden="true" /><strong>A quiet interface</strong><small>for serious imaging</small></div>
+    </div>
+    <div className="orbital-surface"><div className="orbital-surface-copy"><span className="eyebrow">SEE WHAT IT CAN SURFACE FOR YOU</span><h2>Open Analyze</h2><Link to="/analyze" className="text-link">Open the radiology workspace ↗</Link></div><div className="surface-report-visual" aria-label="Illustrative nerves and report visual"><svg viewBox="0 0 260 120" role="img"><path d="M10 78C42 20 59 105 89 47s45 45 71-8 43 35 90-19"/><path d="M20 96h64M116 96h48M184 96h54"/><circle cx="49" cy="48" r="5"/><circle cx="89" cy="47" r="5"/><circle cx="160" cy="39" r="5"/><circle cx="250" cy="20" r="5"/></svg><span>illustrative nerves / report map</span></div></div>
+  </section>
 }

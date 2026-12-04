@@ -1,0 +1,13 @@
+import { FormEvent } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { useLang } from '../lib/i18n'
+import Reveal from '../components/Reveal'
+
+export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
+  const { lang } = useLang(); const hi = lang === 'hi'; const signup = mode === 'signup'; const navigate = useNavigate()
+  const continueGuest = (event?: FormEvent<HTMLFormElement>) => { event?.preventDefault(); navigate('/analyze') }
+  return <section className={`auth-page auth-${mode}`}>
+    <div className="auth-form-side"><div className="auth-form-wrap"><Link to="/" className="auth-back">← {hi ? 'होम पर वापस' : 'Back to home'}</Link><Reveal><p className="eyebrow"><span className="eyebrow-dot" />CT-TRIAGE / DEMO ACCESS</p><h1>{signup ? (hi ? 'अपना review space खोलें।' : 'Open your review space.') : (hi ? 'जहाँ छोड़ा था, वहीं से शुरू करें।' : 'Start where you left off.')}</h1><p className="auth-lede">{signup ? (hi ? 'यह research prototype guest mode में खुलता है।' : 'This research prototype opens in guest mode.') : (hi ? 'Demo देखने के लिए sign in या guest mode चुनें।' : 'Choose sign in or guest mode to view the demo.')}</p></Reveal><form onSubmit={continueGuest} className="auth-form">{signup && <label>Display name<input type="text" name="display-name" placeholder="NAME" autoComplete="off" /></label>}<label>Email<input type="email" name="email" placeholder="you@example.org" autoComplete="off" /></label><label>Passphrase<input type="password" name="password" placeholder="Not stored" autoComplete="off" /></label><button type="submit" className="btn btn-primary auth-submit">{signup ? (hi ? 'जारी रखें' : 'Continue') : (hi ? 'साइन इन करें' : 'Sign in')} <span aria-hidden="true">↗</span></button></form><button type="button" className="btn auth-guest" onClick={() => navigate('/analyze')}>{hi ? 'Guest के रूप में जारी रखें' : 'Continue as guest'}</button><p className="auth-muted">Demo sign-in. No account is created or stored.</p><p className="auth-switch">{signup ? (hi ? 'पहले से यहाँ हैं?' : 'Already here?') : (hi ? 'पहली बार?' : 'First time?')} <Link to={signup ? '/login' : '/signup'}>{signup ? 'Log in' : 'Sign up'}</Link></p></div></div>
+    <div className="auth-visual" aria-hidden="true">{signup ? <div className="constellation"><i/><i/><i/><i/><i/><i/><i/></div> : <div className="neural-network"><span/><span/><span/><span/><span/><span/><b/><b/><b/></div>}<div className="auth-visual-caption"><span>illustrative</span><strong>{signup ? 'A quiet constellation for a new start.' : 'A clear line through the signal.'}</strong></div></div>
+  </section>
+}

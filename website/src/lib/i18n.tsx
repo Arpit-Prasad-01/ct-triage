@@ -10,6 +10,10 @@ const dict = {
     'hero.hi': 'सिर के CT में खून का रिसाव और दबाव के संकेत पहचानने वाला, इंटरनेट के बिना चलने वाला शोध प्रोटोटाइप।',
     'hero.cta1': 'Try a demo case', 'hero.cta2': 'Explore the brain',
     'hero.hint': 'Select a region of the brain',
+    'home.hero.titleFirst': 'See the brain.', 'home.hero.titleSecond': 'Read the signal.',
+    'home.hero.sub': 'A quiet interface for serious imaging.',
+    'home.hero.cta1': 'Try the demo', 'home.hero.cta2': 'Explore the brain',
+    'home.hero.disclaimer': 'This is not a medical device. Read the draft, then let a doctor confirm the scan.',
   },
   hi: {
     'nav.home': 'होम', 'nav.explorer': 'ब्रेन एक्सप्लोरर', 'nav.analyze': 'जाँच करें', 'nav.catalog': 'निष्कर्ष सूची',
@@ -19,6 +23,10 @@ const dict = {
     'hero.hi': 'सिर के CT में खून का रिसाव और दबाव के संकेत पहचानने वाला, इंटरनेट के बिना चलने वाला शोध प्रोटोटाइप।',
     'hero.cta1': 'डेमो केस आज़माएँ', 'hero.cta2': 'मस्तिष्क देखें',
     'hero.hint': 'मस्तिष्क का कोई हिस्सा चुनें',
+    'home.hero.titleFirst': 'मस्तिष्क को देखें।', 'home.hero.titleSecond': 'संकेत को पढ़ें।',
+    'home.hero.sub': 'गंभीर इमेजिंग के लिए एक शांत interface।',
+    'home.hero.cta1': 'डेमो आज़माएँ', 'home.hero.cta2': 'मस्तिष्क देखें',
+    'home.hero.disclaimer': 'यह medical device नहीं है। नोट के मसौदे को पढ़ें, फिर डॉक्टर से स्कैन की पुष्टि कराएँ।',
   },
 } as const
 type Key = keyof (typeof dict)['en']
