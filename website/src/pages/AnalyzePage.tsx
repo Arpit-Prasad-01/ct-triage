@@ -155,7 +155,7 @@ export default function AnalyzePage() {
           </section>
         )}
 </section></Reveal>}
-        
+
         {!MOCK && (
           <section style={{
             padding: 24, marginTop: 24,
