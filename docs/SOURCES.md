@@ -1,4 +1,4 @@
-# 12 - Sources (jo maine dekhe)
+# Sources
 
 ## Market / regulatory
 - NICE MIB207: nice.org.uk/advice/mib207
@@ -7,7 +7,7 @@
 - Annalise Enterprise CTB FDA 510(k): harrison.ai/news/annalise-ai-announces-fda-510k-clearance-for-four-non-contrast-head-ct-findings
 - UAB Aidoc study: radiologybusiness.com (AI triage system fails to improve radiologist performance or turnaround times)
 - CDSCO medical device software guidance (summary): nishithdesai.com, "From code to compliance"
-- Team synopsis v2 (Team Tensor) refs; AIML final presentation email.
+- Team synopsis v2 (Team Tensor) references.
 
 ## Datasets
 - RSNA ICH: registry.opendata.aws/rsna-intracranial-hemorrhage-detection
@@ -31,4 +31,4 @@
 - NVIDIA blog on Kaggle GPUs: developer.nvidia.com (How Kaggle makes GPUs accessible)
 - Midline shift example: PMC8581948; Deep-ASPECTS arXiv:2203.03622
 
-**Note:** Licence/access jo "verify" likha hai wo khud confirm karo. Vendor numbers marketing claims hain. Synopsis ke market-size figures individually verify nahi kiye.
+**Note:** Confirm licence and access terms with each provider. Vendor performance numbers are marketing claims. Market figures from the synopsis were not verified individually.
