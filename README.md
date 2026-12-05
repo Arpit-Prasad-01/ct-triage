@@ -134,7 +134,7 @@ pip install -r backend/requirements.txt
 $env:AGG = "max"                  # matches the reported evaluation
 $env:CORS_ORIGINS = "http://localhost:5173"
 # Place ONNX weights in models/ (not included in the repo)
-python -m uvicorn backend.app.main:app --port 8000
+python -m uvicorn app.main:app --app-dir backend --port 8000
 
 # 2. Website (second terminal)
 cd website

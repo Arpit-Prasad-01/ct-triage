@@ -9,7 +9,7 @@ python -m venv .venv
 pip install -r backend/requirements.txt
 $env:AGG = "max"
 $env:CORS_ORIGINS = "http://localhost:5173"
-python -m uvicorn backend.app.main:app --port 8000
+python -m uvicorn app.main:app --app-dir backend --port 8000
 
 # Website (second terminal)
 cd website
