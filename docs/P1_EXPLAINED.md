@@ -4,7 +4,7 @@ Ye repo research prototype hai. Iska output diagnosis nahi hai. Segmentation **E
 
 ## Segmentation: repo code aur owner-reported run
 
-Repo mein `ml/prepare_seg_data.py`, `ml/eval_ich_seg.py`, aur `ml/export_ich_seg_onnx.py` code maujood hai. Preparation source-cell path se CT windows, 256x256 antialias bilinear resize, 8-bit rounding, masks aur split NPZ banane ke liye hai. Real data par in scripts ka execution is repository mein **NOT TESTED** hai. `ml/train_ich_seg.py` ko is patch mein touch nahi kiya; training fix commit `852cb3d` is branch mein hai.
+Repo mein `ml/prepare_seg_data.py`, `ml/eval_ich_seg.py`, aur `ml/export_ich_seg_onnx.py` code maujood hai. Preparation source-cell path se CT windows, 256x256 antialias bilinear resize, 8-bit rounding, masks aur split NPZ banane ke liye hai. Actual segmentation dataset is **Seg-CQ500 / Zenodo 8063221**; real data par in scripts ka execution is repository mein **NOT TESTED** hai. `ml/train_ich_seg.py` ko is patch mein touch nahi kiya; training fix commit `852cb3d` is branch mein hai.
 
 Owner-reported local run (repo mein independently verified nahi): split 33/6/12 scans, 40 epochs; threshold `0.80` VAL par choose hua, `0.2–0.8` grid ka upper edge. VAL mean Dice `0.682`. TEST n=12 mean Dice `0.493`, mean volume error `51.71 cm3`. CT-108 ko hata kar secondary n=11 Dice `0.538`, error `11.78 cm3`. CT-108 lagbhag poora miss hua: predicted `2.5` vs actual `493.4 cm3`; wajah **unknown**.
 
@@ -37,8 +37,8 @@ Repo model cards mein recorded classifier parity values hain: ICH logits `4.29e-
 
 `ml/nv_resplit.py` aHash distance `<=2` grouping logic use karta hai. Repo data-card counts Train 5,000 files / 2,303 groups, VAL 750 / 331 groups, TEST 750 / 330 groups report karte hain. 330 groups sirf TEST ke hain; no group crosses splits aur effective test n about 330 hai. 750 test images mein train match: 405 (distance <=4), 560 (<=6), 656 (<=10); patient ID nahi hai, isliye patient-level leakage rule out nahi kar sakte. Model screening/demo only hai.
 
-`models/latency_table.json` ka ~29 ms/30 slices entry `ct_multidisease` FP32 model-only hai, poori pipeline nahi. Segmentation latency **PENDING / not measured** hai. INT8 accuracy checked nahi hui.
+`models/latency_table.json` ka ~29 ms/30 slices entry `ct_multidisease` FP32 model-only hai, poori pipeline nahi. Segmentation ke liye available P2 note first 30 slices par roughly 1591 ms CPU time report karta hai; full-series benchmark nahi hai aur 500 ms target miss hota hai. Model cards mein `int8: false` hai: reported metrics FP32 hain; INT8 timing random calibration se bani thi aur INT8 accuracy checked nahi hui.
 
 ## Scope aur limitations
 
-`ml/train_ich_seg.py`, `shared/`, aur `docs/API_CONTRACT.md` ko is task mein change nahi kiya. CT tumor **not done** hai; data/model **MISSING** hai. Dementia **demo-only** hai; MS aur PHE **skipped** hain. `prepare_seg_data.py` aur `nv_resplit.py` real data par **NOT TESTED** hain; segmentation latency measure nahi hui.
+`ml/train_ich_seg.py`, `shared/`, aur `docs/API_CONTRACT.md` ko is task mein change nahi kiya. CT tumor **skipped (no data)** hai; data/model **MISSING** hai. Dementia **demo-only** hai; MS aur PHE **skipped** hain. `prepare_seg_data.py` aur `nv_resplit.py` real data par **NOT TESTED** hain.

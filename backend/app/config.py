@@ -37,6 +37,7 @@ class Settings:
     offline: bool = False              # OFFLINE=1 -> no outbound network except localhost
     slm_enabled: bool = False
     slm_model: str = "qwen2.5:3b"
+    slm_timeout_seconds: float = 5.0
     ollama_host: str = "http://127.0.0.1:11434"
     data_dir: Path = Path("./data_store")
     models_dir: Path = Path("./models")
@@ -67,6 +68,7 @@ def get_settings() -> Settings:
         offline=_env_bool("OFFLINE", False),
         slm_enabled=_env_bool("SLM_ENABLED", False),
         slm_model=os.getenv("SLM_MODEL", "qwen2.5:3b"),
+        slm_timeout_seconds=float(os.getenv("SLM_TIMEOUT_SECONDS", "5")),
         ollama_host=os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434"),
         data_dir=Path(os.getenv("DATA_DIR", "./data_store")),
         models_dir=Path(os.getenv("MODELS_DIR", str(REPO_ROOT / "models"))),

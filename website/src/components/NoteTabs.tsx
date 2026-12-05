@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import type { AnalysisResult } from '../lib/types'
 
-const tabs = [['en', 'English'], ['hi', 'हिन्दी'], ['whatsapp', 'WhatsApp']] as const
+const tabs = [['en', 'English'], ['whatsapp', 'WhatsApp']] as const
 export default function NoteTabs({ note }: { note: AnalysisResult['note'] }) {
-  const [tab, setTab] = useState<'en' | 'hi' | 'whatsapp'>('en')
+  const [tab, setTab] = useState<'en' | 'whatsapp'>('en')
   const [copied, setCopied] = useState(false)
   const copy = async () => {
     try { await navigator.clipboard.writeText(note.whatsapp); setCopied(true); setTimeout(() => setCopied(false), 1800) } catch { setCopied(false) }
@@ -19,7 +19,7 @@ export default function NoteTabs({ note }: { note: AnalysisResult['note'] }) {
           <button key={k} role="tab" id={`tab-${k}`} aria-selected={tab === k} aria-controls="note-panel" className="chip" onClick={() => setTab(k)}>{l}</button>
         ))}
       </div>
-      <div role="tabpanel" id="note-panel" aria-labelledby={`tab-${tab}`} className="mt-3 rounded-md bg-sunken p-4" lang={tab === 'hi' ? 'hi' : 'en'}>
+      <div role="tabpanel" id="note-panel" aria-labelledby={`tab-${tab}`} className="mt-3 rounded-md bg-sunken p-4" lang="en">
         <p className={tab === 'whatsapp' ? 'font-mono text-sm' : ''}>{note[tab]}</p>
       </div>
       {tab === 'whatsapp' && (

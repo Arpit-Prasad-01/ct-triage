@@ -18,13 +18,13 @@ export const DEMO_CASES = [
 
 export async function runDemo(key: string): Promise<AnalysisResult> {
   if (MOCK) { await new Promise((r) => setTimeout(r, 450)); return byName[key] }
-  const r = await fetch(`${API_BASE}/api/v1/demo/${key}`, { method: 'POST' })
+  const r = await fetch(`${API_BASE}/api/v1/demo/${key}`, { method: 'POST', credentials: 'include' })
   return handle(r)
 }
 export async function analyzeFiles(files: File[]): Promise<AnalysisResult> {
   const fd = new FormData()
   files.forEach((f) => fd.append('files', f))
-  const r = await fetch(`${API_BASE}/api/v1/analyze?modality=auto`, { method: 'POST', body: fd })
+  const r = await fetch(`${API_BASE}/api/v1/analyze?modality=auto`, { method: 'POST', body: fd, credentials: 'include' })
   return handle(r)
 }
 async function handle(r: Response): Promise<AnalysisResult> {

@@ -5,7 +5,7 @@ Raw data is NOT in this repo (data/ is git-ignored). RSNA and CQ500 must never b
 
 ## 1. RSNA Intracranial Hemorrhage Detection (training + internal test)
 - Source: Kaggle competition, stage_2_train DICOM + labels.
-- Licence: non-commercial, no redistribution (per project docs/02).
+- Licence: non-commercial, no redistribution (per project docs/DATASETS_AND_SCOPE.md).
 - Used: subset of 52,304 slices from 14,984 patients, sampled by us (not natural prevalence).
 - Split: patient-wise, seed 42. Train 41,757 / val 5,262 / test 5,285. Patient overlap = 0.
 - Epidural positives: train 2,480 / val 380 / test 285.

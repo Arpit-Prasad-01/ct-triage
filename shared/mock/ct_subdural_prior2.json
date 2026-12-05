@@ -19,7 +19,7 @@
       "compartment": "parenchyma",
       "probability": 0.95,
       "positive": true,
-      "status": "validated",
+      "status": "screening",
       "demo": true,
       "details": {
         "slice_range": [
@@ -39,7 +39,7 @@
       "compartment": "extra_axial",
       "probability": 0.03,
       "positive": false,
-      "status": "validated",
+      "status": "screening",
       "demo": true,
       "details": {
         "slice_range": null,
@@ -56,7 +56,7 @@
       "compartment": "extra_axial",
       "probability": 0.88,
       "positive": true,
-      "status": "validated",
+      "status": "screening",
       "demo": true,
       "details": {
         "slice_range": [
@@ -76,7 +76,7 @@
       "compartment": "extra_axial",
       "probability": 0.03,
       "positive": false,
-      "status": "validated",
+      "status": "screening",
       "demo": true,
       "details": {
         "slice_range": null,
@@ -93,7 +93,7 @@
       "compartment": "parenchyma",
       "probability": 0.61,
       "positive": true,
-      "status": "validated",
+      "status": "screening",
       "demo": true,
       "details": {
         "slice_range": [
@@ -113,7 +113,7 @@
       "compartment": "ventricles",
       "probability": 0.03,
       "positive": false,
-      "status": "validated",
+      "status": "screening",
       "demo": true,
       "details": {
         "slice_range": null,
@@ -130,7 +130,7 @@
       "compartment": "parenchyma",
       "probability": 0.9,
       "positive": true,
-      "status": "screening",
+      "status": "demo-only",
       "demo": true,
       "details": {
         "slice_range": [
@@ -169,7 +169,7 @@
       "compartment": "midline",
       "probability": 0.3,
       "positive": false,
-      "status": "screening",
+      "status": "demo-only",
       "demo": true,
       "details": {
         "slice_range": null,
@@ -237,7 +237,7 @@
       "compartment": "parenchyma",
       "probability": 0.03,
       "positive": false,
-      "status": "screening",
+      "status": "demo-only",
       "demo": true,
       "details": {
         "slice_range": null,

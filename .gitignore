@@ -1,16 +1,39 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
 __pycache__/
 *.pyc
 .venv/
-.env
+.pytest_cache/
+*.log
+
+# Node and builds
 node_modules/
 dist/
+.vercel/
+
+# Data, models, patient images, local databases
 data/*
 !data/.gitkeep
 data_store/
+test_cases/
+*.dcm
+*.db
+*.sqlite
+*.sqlite3
 models/*.onnx
 models/*.pt
+models/*.npy
 *.ckpt
+
+# Notebooks, OS, editor
 .ipynb_checkpoints/
 .DS_Store
-
-models/*.npy
+Thumbs.db
+.vscode/
+.idea/
