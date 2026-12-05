@@ -43,7 +43,7 @@ In emergencies, head CT scans queue up and a dangerous finding such as intracran
 
 ## Live demo
 
-Not deployed yet. The website is built to be hosted on Vercel in demo mode; real inference runs on a local backend (see [Getting started](#getting-started)).
+**Website:** https://ct-triage.vercel.app (demo mode, sample results); real inference runs on a local backend (see [Getting started](#getting-started)).
 
 ## Features
 
