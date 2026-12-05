@@ -30,7 +30,7 @@ ONNX weights are not in the repository. Place them in `models/`.
 | Output directory | `dist` |
 | Environment variable | `VITE_MOCK=1` |
 
-`website/vercel.json` rewrites every path to `index.html` so deep links work. In demo mode analysis shows bundled sample results. Sign-in still calls a backend, so pages behind the login are not reachable on a static host yet. Real DICOM inference runs on the local backend.
+`website/vercel.json` rewrites every path to `index.html` so deep links work. In demo mode analysis shows bundled sample results. Sign-in is skipped in demo mode. File upload needs the local backend. Real DICOM inference runs on the local backend.
 
 A separately hosted backend is not supported with the current cookie settings: cross-site cookies with `SameSite=Strict` do not work. Use the same origin or a same-site setup if the backend is ever hosted.
 

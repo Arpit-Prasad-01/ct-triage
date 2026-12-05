@@ -22,6 +22,7 @@ export async function runDemo(key: string): Promise<AnalysisResult> {
   return handle(r)
 }
 export async function analyzeFiles(files: File[]): Promise<AnalysisResult> {
+  if (MOCK) throw new Error('Upload needs the local backend. Use a demo case here.')
   const fd = new FormData()
   files.forEach((f) => fd.append('files', f))
   const r = await fetch(`${API_BASE}/api/v1/analyze?modality=auto`, { method: 'POST', body: fd, credentials: 'include' })

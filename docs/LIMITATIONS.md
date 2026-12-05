@@ -21,7 +21,7 @@ Internal results: RSNA test AUC 0.962 (slice level). NeuroVision CT accuracy 98.
 - Mass effect (no trained model); midline is a heuristic.
 - Email verification, password recovery, rate limiting and server-side session revocation.
 - Docker packaging.
-- Sign-in on a static (website only) deployment.
+- File upload on the hosted demo (it needs the local backend).
 - The PDF is English only.
 
 ## What this project does not claim

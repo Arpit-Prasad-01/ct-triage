@@ -173,7 +173,7 @@ RSNA 2019 (non-commercial, no redistribution), CQ500, Seg-CQ500 (Zenodo 8063221)
 
 ## Limitations
 
-External hemorrhage specificity is low. Segmentation is experimental (Dice 0.493). MRI metrics are not independent. CT tumor is not trained. Midline is a heuristic. The CAM overlay, repeat-scan comparison are not verified. Email verification, password recovery and rate limiting are incomplete. Sign-in does not work on a website-only deployment. The PDF is English only.
+External hemorrhage specificity is low. Segmentation is experimental (Dice 0.493). MRI metrics are not independent. CT tumor is not trained. Midline is a heuristic. The CAM overlay, repeat-scan comparison are not verified. Email verification, password recovery and rate limiting are incomplete. The hosted demo cannot analyse uploaded files. The PDF is English only.
 
 ## Team
 
