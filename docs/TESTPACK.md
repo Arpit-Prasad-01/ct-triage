@@ -1,9 +1,19 @@
 # CT-Triage test pack
 
+## Create the pack
+
+This adds four synthetic bad inputs and lists every case folder in `expected.csv`. Copy each real case into `set_A\<case_id>\` or `set_B\<case_id>\` (files directly inside), then run it again. Keep the pack outside the repository.
+
+```powershell
+.venv\Scripts\python scripts\make_testpack.py --pack "$HOME\Desktop\ct-testpack"
+```
+
+## Run it
+
 Run from the repository root in PowerShell:
 
 ```powershell
-.venv\Scripts\python scripts\run_testpack.py --pack .\testpack --out "$env:TEMP\ct-triage-testpack"
+.venv\Scripts\python scripts\run_testpack.py --pack "$HOME\Desktop\ct-testpack" --out "$env:TEMP\ct-triage-testpack"
 ```
 
 The pack folder contains `set_A\<case_id>\`, `set_B\<case_id>\`, and `expected.csv`. Each case folder may contain all input files for that case. The runner calls `analyze(files, modality="auto")`, never makes a network call, and writes per-case JSON plus `TESTLOG.csv`, `summary.md`, and `failure_gallery.md` to `--out` (outside the repository by default).

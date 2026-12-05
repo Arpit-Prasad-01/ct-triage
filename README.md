@@ -39,11 +39,23 @@ In emergencies, head CT scans queue up and a dangerous finding such as intracran
 
 ## Table of contents
 
-[Live demo](#live-demo) | [Features](#features) | [How it works](#how-it-works) | [Results](#results-measured) | [Tech stack](#tech-stack) | [Repository structure](#repository-structure) | [Getting started](#getting-started) | [Testing](#testing) | [Documentation](#documentation) | [Datasets](#datasets-and-licences) | [Limitations](#limitations) | [Team](#team) | [License](#license)
+[Live demo](#live-demo) | [Screenshots](#screenshots) | [Features](#features) | [How it works](#how-it-works) | [Results](#results-measured) | [Tech stack](#tech-stack) | [Repository structure](#repository-structure) | [Getting started](#getting-started) | [Testing](#testing) | [Documentation](#documentation) | [Datasets](#datasets-and-licences) | [Limitations](#limitations) | [Team](#team) | [License](#license)
 
 ## Live demo
 
 **Website:** https://ct-triage.vercel.app (demo mode, sample results); real inference runs on a local backend (see [Getting started](#getting-started)).
+
+## Screenshots
+
+Taken from the website in demo mode. Results shown are bundled sample data, not model output.
+
+| Home | Demo result |
+|---|---|
+| ![Home page](docs/screenshots/home.jpg) | ![Demo analysis result](docs/screenshots/result.jpg) |
+
+| Analyze | Brain explorer |
+|---|---|
+| ![Analyze page with demo cases](docs/screenshots/analyze.jpg) | ![Brain explorer](docs/screenshots/explorer.jpg) |
 
 ## Features
 

@@ -110,6 +110,8 @@ def _run_case(case_dir: Path, expected: str) -> tuple[str, str, dict[str, Any] |
     except Exception as exc:  # the pack must continue after every case
         actual = _error_actual(exc)
         match = match_expected(expected, result=None, actual=actual) if _is_expected_error(expected) else ("UNKNOWN" if expected.strip().upper() == "UNKNOWN" else "MISMATCH")
+        if type(exc).__name__ != "PipelineError" and match == "MATCH":
+            match = "MISMATCH"  # a crash is not a correct rejection
         return actual, match, None
 
 
@@ -135,7 +137,7 @@ def _write_summary(out: Path, rows: list[dict[str, str]]) -> None:
     for set_name in sorted({row["set"] for row in rows}):
         subset = [row for row in rows if row["set"] == set_name]
         lines.append(f"| {set_name} | {len(subset)} | {sum(row['match'] == 'MATCH' for row in subset)} | {sum(row['match'] == 'MISMATCH' for row in subset)} | {sum(row['match'] == 'UNKNOWN' for row in subset)} | {sum(row['actual'].startswith('ERROR:') for row in subset)} |")
-    lines.extend(["", f"{len(rows)} chhota hai, ye performance metric nahi hai."])
+    lines.extend(["", f"The sample ({len(rows)} cases) is small and is not a performance metric."])
     (out / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
