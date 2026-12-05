@@ -72,6 +72,11 @@ def evaluate_urgency(
     values = {finding_id: finding_id in positive_ids for finding_id in positive_ids}
     values.update({finding_id: finding_id in positive_ids for finding_id in {f.id for f in findings}})
     values["no_positive_findings"] = not positive_ids
+    # Policy names for the MRI tumour group. A tumour class wins over "no_tumor".
+    values["mri_tumor"] = any(
+        item.startswith("mri_tumor_") and item != "mri_tumor_no_tumor" for item in positive_ids
+    )
+    values["no_tumor"] = "mri_tumor_no_tumor" in positive_ids and not values["mri_tumor"]
     values["multidisease_window_unverified"] = any(
         "ct_multidisease" in warning and "window is not verified" in warning
         for warning in (warnings or [])
