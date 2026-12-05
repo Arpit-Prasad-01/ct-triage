@@ -12,7 +12,7 @@ from .auth import router as auth_router, guard
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(title="CT Triage API", version="p3-api")
-    origins = ["http://localhost:5173"]
+    origins = ["http://localhost:5173", "https://ct-triage.vercel.app"]
     app.middleware("http")(guard)
     app.add_middleware(
         CORSMiddleware,

@@ -7,7 +7,7 @@ for (const [p, v] of Object.entries(mocks)) {
   if (n !== 'worklist') byName[n] = v as AnalysisResult
 }
 export const API_BASE: string = (import.meta.env.VITE_API_BASE as string | undefined) ?? ''
-export const MOCK: boolean = (import.meta.env.VITE_MOCK as string | undefined) !== '0' || !API_BASE
+export const MOCK: boolean = (import.meta.env.VITE_MOCK as string | undefined) !== '0'
 
 export const DEMO_CASES = [
   { key: 'ct_subdural', label: 'Subdural bleed with midline shift', sub: 'CT, critical' },

@@ -101,7 +101,7 @@ async def guard(request, call_next):
     path = request.url.path.removeprefix("/api/v1").rstrip("/")
     protected = path == "/analyze" or path == "/cases" or path.startswith("/cases/") or path.startswith("/demo/")
     if request.method == "OPTIONS": return await call_next(request)
-    if request.method not in ("GET", "HEAD", "OPTIONS") and request.headers.get("origin") not in (None, "http://localhost:5173"):
+    if request.method not in ("GET", "HEAD", "OPTIONS") and request.headers.get("origin") not in (None, "http://localhost:5173", "https://ct-triage.vercel.app"):
         return JSONResponse({"detail": "Origin rejected"}, status_code=403)
     profile = user(request)
     if protected and not profile: return JSONResponse({"detail": "Login required"}, status_code=401)
