@@ -1,3 +1,5 @@
+import { GoogleOAuthProvider } from "@react-oauth/google"
+import { AuthProvider, RequireAuth } from "./lib/auth"
 import { lazy, Suspense, type ReactNode } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import SiteLayout, { PageLoader } from './components/SiteLayout'
@@ -18,21 +20,21 @@ function Lazy({ children }: { children: ReactNode }) {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <GoogleOAuthProvider clientId="347917185669-ukmqgfq94mehc2cm5fi3fi18b6370eq6.apps.googleusercontent.com"><BrowserRouter><AuthProvider>
       <Routes>
         <Route element={<SiteLayout />}>
           <Route path="/" element={<Lazy><HomePage /></Lazy>} />
-          <Route path="/analyze" element={<Lazy><AnalyzePage /></Lazy>} />
-          <Route path="/explorer" element={<Lazy><ExplorerPage /></Lazy>} />
-          <Route path="/catalog" element={<Lazy><CatalogPage /></Lazy>} />
-          <Route path="/how-it-works" element={<Lazy><HowItWorksPage /></Lazy>} />
-          <Route path="/team" element={<Lazy><AboutPage /></Lazy>} />
-          <Route path="/healthy-brain" element={<Lazy><HealthyBrainPage /></Lazy>} />
+          <Route path="/analyze" element={<RequireAuth><Lazy><AnalyzePage /></Lazy></RequireAuth>} />
+          <Route path="/explorer" element={<RequireAuth><Lazy><ExplorerPage /></Lazy></RequireAuth>} />
+          <Route path="/catalog" element={<RequireAuth><Lazy><CatalogPage /></Lazy></RequireAuth>} />
+          <Route path="/how-it-works" element={<RequireAuth><Lazy><HowItWorksPage /></Lazy></RequireAuth>} />
+          <Route path="/team" element={<RequireAuth><Lazy><AboutPage /></Lazy></RequireAuth>} />
+          <Route path="/healthy-brain" element={<RequireAuth><Lazy><HealthyBrainPage /></Lazy></RequireAuth>} />
           <Route path="/login" element={<Lazy><AuthPage mode="login" /></Lazy>} />
           <Route path="/signup" element={<Lazy><AuthPage mode="signup" /></Lazy>} />
           <Route path="*" element={<Lazy><NotFoundPage /></Lazy>} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </AuthProvider></BrowserRouter></GoogleOAuthProvider>
   )
 }

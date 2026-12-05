@@ -1,5 +1,8 @@
 from io import BytesIO
 import json
+import pytest
+from app.auth import signer, COOKIE
+
 
 import numpy as np
 from fastapi.testclient import TestClient
@@ -9,6 +12,18 @@ from app.main import app
 
 
 client = TestClient(app)
+
+@pytest.fixture(autouse=True)
+def authenticated_client(monkeypatch, tmp_path):
+    monkeypatch.setenv("DATA_DIR", str(tmp_path))
+    client.cookies.set(COOKIE, signer.dumps({
+        "sub": "api-test-user",
+        "name": "Test User",
+        "picture": ""
+    }))
+    yield
+    client.cookies.clear()
+
 
 
 def png_bytes(value: int = 80) -> bytes:

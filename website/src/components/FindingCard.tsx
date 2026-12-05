@@ -12,7 +12,6 @@ export default function FindingCard({ f }: { f: Finding }) {
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h3 className="text-base font-semibold">{lang === 'hi' ? f.name_hi : f.name_en}</h3>
-          <p lang={lang === 'hi' ? 'en' : 'hi'} className="text-sm text-muted">{lang === 'hi' ? f.name_en : f.name_hi}</p>
         </div>
         <div className="flex flex-wrap gap-1">
           <StatusBadge status={f.status} />

@@ -4,9 +4,10 @@ import json
 from pathlib import Path
 
 from fastapi import APIRouter, File, Query, Request, UploadFile
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 
 from ..config import get_settings
+from ..db import delete_case, get_case, list_cases, overlay_path, save_case, slice_path
 from ..errors import PipelineError
 
 router = APIRouter()
@@ -90,7 +91,106 @@ async def analyze(
         for upload in files:
             await upload.close()
     result = _run_analysis(payloads, modality=modality)
-    return result.to_json_dict()
+    payload = result.to_json_dict()
+    # Persist only the privacy-filtered result and derived pixel slices. The
+    # source upload and DICOM identifiers are never written to DATA_DIR.
+    try:
+        from ..pipeline.dicom_io import read_inputs
+
+        volume = read_inputs(payloads)
+        save_case(payload, volume.array, ct_windows=(volume.modality == "CT" and volume.source == "dicom"))
+
+        if volume.modality == "CT" and volume.source == "dicom":
+            from ..pipeline.experimental_seg import segment_volume
+            from ..db import save_experimental_mask
+
+            try:
+                mask = segment_volume(volume, get_settings().models_dir)
+
+                if mask is not None:
+                    save_experimental_mask(payload["case_id"], mask)
+
+                    payload["warnings"].append(
+                        "Experimental segmentation available. "
+                        "Test Dice 0.4928; spatial alignment not independently verified. "
+                        "An empty mask does not exclude hemorrhage. "
+                        "Not used for urgency or diagnosis."
+                    )
+
+                    payload["model_versions"]["ct_ich_seg"] = "0.1-experimental"
+                    save_case(payload)
+                else:
+                    payload["warnings"].append(
+                        "Experimental segmentation unavailable."
+                    )
+                    save_case(payload)
+
+            except Exception:
+                payload["warnings"].append(
+                    "Experimental segmentation failed; no reliable mask available."
+                )
+                save_case(payload)
+
+    except Exception:
+        # Analysis remains usable if optional local slice materialisation fails.
+        save_case(payload)
+    return payload
+
+
+@router.get("/cases")
+def cases() -> dict:
+    return {"cases": list_cases()}
+
+
+@router.get("/cases/{case_id}")
+def case_detail(case_id: str) -> dict:
+    return get_case(case_id)
+
+
+
+@router.get("/cases/{case_id}/report.pdf")
+def case_report(case_id: str) -> Response:
+    from ..report_pdf import generate_report
+
+    payload = get_case(case_id)
+    return Response(
+        content=generate_report(payload),
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": "attachment; filename=ct-triage-report.pdf",
+            "Cache-Control": "no-store",
+        },
+    )
+
+
+@router.get("/cases/{case_id}/slices/{index}")
+def case_slice(case_id: str, index: int, window: str = Query("raw")) -> FileResponse:
+    if window not in {"brain", "subdural", "bone", "raw"}:
+        raise PipelineError("BAD_REQUEST", "window must be brain, subdural, bone, or raw")
+    # Windowing is performed by the pipeline before persistence. Until the
+    # pipeline exposes per-window derived pixels, all stored slices are the
+    # privacy-safe normalised source slice; no synthetic overlay is created.
+    return FileResponse(slice_path(case_id, index, window), media_type="image/png", headers={"Cache-Control": "no-store"})
+
+
+@router.get("/cases/{case_id}/overlay/{finding_id}/{index}")
+def case_overlay(case_id: str, finding_id: str, index: int) -> FileResponse:
+    return FileResponse(overlay_path(case_id, finding_id, index), media_type="image/png")
+
+
+@router.get("/cases/{case_id}/experimental-mask/{index}")
+def case_experimental_mask(case_id: str, index: int):
+    from ..db import experimental_mask_path
+    return FileResponse(
+        experimental_mask_path(case_id, index),
+        media_type="image/png",
+        headers={"Cache-Control": "no-store"}
+    )
+
+
+@router.delete("/cases/{case_id}", status_code=204)
+def case_delete(case_id: str) -> None:
+    delete_case(case_id)
 
 
 @router.get("/demo/{case}")

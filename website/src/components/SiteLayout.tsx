@@ -5,6 +5,7 @@ import { NavLink, Link, Outlet, useLocation } from 'react-router-dom'
 import { useLang } from '../lib/i18n'
 import { useTheme } from '../lib/theme'
 import Disclaimer from './Disclaimer'
+import {useAuth} from '../lib/auth'
 
 const navItems = [
   { to: '/', en: 'Home', hi: 'होम', end: true },
@@ -17,7 +18,8 @@ const navItems = [
 ]
 
 export default function SiteLayout() {
-  const { lang, setLang } = useLang()
+  const { lang } = useLang()
+  const {profile}=useAuth()
   const { theme, toggle } = useTheme()
   const [open, setOpen] = useState(false)
   const location = useLocation()
@@ -31,10 +33,22 @@ export default function SiteLayout() {
     return () => { cancelAnimationFrame(frame); lenis.destroy() }
   }, [reduced])
 
-  useEffect(() => { setOpen(false); window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }) }, [location.pathname, reduced])
+  useEffect(() => { setOpen(false); window.scrollTo({ top: 0, behavior: 'instant' }) }, [location.pathname, reduced])
 
+  const current = navItems.findIndex(item=>item.to===location.pathname)
+  const next = current>=0 ? navItems[current+1] : undefined
+  const previous = current>0 ? navItems[current-1] : undefined
+  useEffect(()=>{document.documentElement.lang='en';try{localStorage.setItem('lang','en')}catch{}},[])
+  useEffect(()=>{
+    if(!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches)return
+    const move=(e:PointerEvent)=>{const el=document.getElementById('cursor-neurons');if(el){el.style.transform=`translate3d(${e.clientX}px,${e.clientY}px,0)`;el.style.opacity='1'}}
+    const hide=()=>{const el=document.getElementById('cursor-neurons');if(el)el.style.opacity='0'}
+    window.addEventListener('pointermove',move,{passive:true});document.addEventListener('pointerleave',hide)
+    return()=>{window.removeEventListener('pointermove',move);document.removeEventListener('pointerleave',hide)}
+  },[])
   return (
     <div className="site-shell min-h-screen overflow-x-hidden">
+      <div id="cursor-neurons" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" strokeWidth="1"><path d="M50 50L23 24 9 31M23 24L25 8M50 50L74 28 88 33M74 28L78 12M50 50L82 66 94 61M82 66L86 88M50 50L29 74 12 70M29 74L27 93"/></g><g fill="currentColor"><circle cx="50" cy="50" r="3"/><circle cx="23" cy="24" r="2"/><circle cx="74" cy="28" r="2"/><circle cx="82" cy="66" r="2"/><circle cx="29" cy="74" r="2"/></g></svg></div>
       <header className="site-nav-wrap">
         <nav className="site-nav wrap" aria-label="Primary navigation">
           <Link to="/" className="brand-mark" aria-label="CT-Triage home">
@@ -54,11 +68,9 @@ export default function SiteLayout() {
               ))}
             </div>
             <div className="nav-actions">
-              <Link className="nav-auth-link" to="/login">{lang === 'hi' ? 'लॉग इन' : 'Log in'}</Link>
+              <Link className="nav-auth-link" to="/login">{profile ? profile.name : "Log in"}</Link>
               <button type="button" className="theme-toggle" onClick={toggle} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>{theme === 'dark' ? '☼' : '◐'}</button>
-              <button type="button" className="language-toggle" onClick={() => setLang(lang === 'en' ? 'hi' : 'en')} aria-label="Switch language">
-                <span className={lang === 'en' ? 'active' : ''}>EN</span><span className="language-divider">/</span><span className={lang === 'hi' ? 'active' : ''}>हिं</span>
-              </button>
+
             </div>
           </div>
         </nav>
@@ -70,6 +82,8 @@ export default function SiteLayout() {
         </motion.main>
       </AnimatePresence>
 
+      {(previous||next)&&<div className="wrap redesign-next"><div>{previous&&<Link className="btn" to={previous.to}>← {previous.en}</Link>}</div>{next&&<Link className="btn btn-primary" to={next.to}>Continue to {next.en} →</Link>}</div>}
+      <nav className="redesign-mobile-nav" aria-label="Quick navigation">{[{to:'/',label:'Home',icon:'⌂'},{to:'/explorer',label:'Explore',icon:'◉'},{to:'/analyze',label:'Analyze',icon:'⊕'},{to:'/healthy-brain',label:'Health',icon:'♡'},{to:'/login',label:'Access',icon:'◎'}].map(item=><NavLink key={item.to} to={item.to} end={item.to==='/'}><span aria-hidden="true">{item.icon}</span>{item.label}</NavLink>)}</nav>
       <footer className="site-footer">
         <div className="wrap footer-grid">
           <div>

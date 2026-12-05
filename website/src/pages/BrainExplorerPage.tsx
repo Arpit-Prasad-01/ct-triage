@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import LazyBrainCanvas from '../components/LazyBrainCanvas'
+import LazyBrainCanvas, { ImagingVisual } from '../components/LazyBrainCanvas'
 import Reveal from '../components/Reveal'
 import { ShellSection } from '../components/SiteLayout'
 
@@ -18,6 +18,8 @@ const parts: BrainPart[] = [
   { id: 'occipital', name: 'Occipital lobe', what: 'vision.', where: 'At the back of the brain.' },
   { id: 'cerebellum', name: 'Cerebellum', what: 'balance and smooth, coordinated movement.', where: 'At the lower back of the brain.' },
   { id: 'brainstem', name: 'Brainstem', what: 'connects brain to spinal cord; basic functions such as breathing and alertness.', where: 'At the base of the brain.' },
+  { id: 'medulla', name: 'Medulla oblongata', what: 'part of the brainstem involved in automatic functions such as breathing.', where: 'Lower brainstem.' },
+  { id: 'vessels', name: 'Brain blood vessels', what: 'carry blood to and from brain tissue.', where: 'Throughout and around the brain.' },
   { id: 'ventricles', name: 'Ventricles', what: 'fluid-filled spaces that hold cerebrospinal fluid (CSF).', where: 'Inside the brain.' },
   { id: 'midline', name: 'Corpus callosum', what: 'a band of fibres connecting the two hemispheres.', where: 'Between the hemispheres.' },
   { id: 'thalamus', name: 'Thalamus', what: 'relay station for sensory signals.', where: 'Deep inside the brain.' },
@@ -42,13 +44,13 @@ export default function BrainExplorerPage() {
   const selectPart = (index: number) => setSelected(index)
 
   return <>
-    <ShellSection className="page-hero explorer-hero">
-      <div className="wrap">
+    <ShellSection className="page-hero explorer-hero redesign-page-hero">
+      <div className="wrap redesign-hero-grid">
         <Reveal>
           <p className="eyebrow explorer-education-label"><span className="eyebrow-dot" />Educational, not diagnostic.</p>
           <h1>Explore the<br /><em>living structure.</em></h1>
           <p className="page-lede">An educational view of brain parts. Text is for learning, not clinical interpretation.</p>
-        </Reveal>
+        </Reveal><ImagingVisual initial="ct"/>
       </div>
     </ShellSection>
 
@@ -65,7 +67,7 @@ export default function BrainExplorerPage() {
         <Reveal delay={0.08}>
           <div className="explorer-table-heading">
             <div><p className="eyebrow"><span className="eyebrow-dot" />BRAIN PARTS</p><h2>Read the structure<br /><em>by place.</em></h2></div>
-            <p>Choose a row to focus the educational model.</p>
+            <p>Choose a row to highlight an approximate position on the 3D model.</p>
           </div>
           <div id="brain-parts" className="brain-parts-table" role="table" aria-label="Brain parts and educational descriptions">
             <div className="brain-part-row brain-part-header" role="row"><span role="columnheader">Name</span><span role="columnheader">What it does</span><span role="columnheader">Where it is</span></div>
@@ -100,9 +102,9 @@ export default function BrainExplorerPage() {
             </article>
             <article className="explorer-study-card">
               <div className="explorer-card-kicker"><span>STUDY MODES</span><span>APPROXIMATE</span></div>
-              <div className="study-mode-visual" aria-hidden="true"><span className="study-half" /><span className="study-open"><i /><i /><i /></span></div>
-              <h3>Half brain and open brain</h3>
-              <p>Use the part list to learn where structures sit. These views are approximate and illustrative.</p>
+              <div className="skull-mini-canvas"><LazyBrainCanvas interactive pointCloud={false} variant="network"/></div>
+              <h3>Brainstem and nerve pathways</h3>
+              <p>Schematic pathways for education; not a segmented anatomical model.</p>
             </article>
           </div>
         </Reveal>
